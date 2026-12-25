@@ -4,22 +4,17 @@ const { authenticateToken } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Get user profile
 router.get('/profile', authenticateToken, async (req, res) => {
   try {
     const userId = req.user.id;
 
-    // Get user info with stats (using content_id instead of movie_id)
     const userResult = await query(
       `SELECT u.id, u.email, u.name, u.avatar_url, u.created_at,
-       COUNT(DISTINCT r.content_id) as total_ratings,
-       COUNT(DISTINCT w.content_id) as watchlist_count,
-       ROUND(AVG(r.rating), 2) as average_rating
+       (SELECT COUNT(*) FROM ratings r WHERE r.user_id = u.id) as total_ratings,
+       (SELECT COUNT(*) FROM watchlist w WHERE w.user_id = u.id) as watchlist_count,
+       (SELECT ROUND(AVG(r.rating), 2) FROM ratings r WHERE r.user_id = u.id) as average_rating
        FROM users u
-       LEFT JOIN ratings r ON u.id = r.user_id
-       LEFT JOIN watchlist w ON u.id = w.user_id
-       WHERE u.id = $1
-       GROUP BY u.id`,
+       WHERE u.id = $1`,
       [userId]
     );
 
@@ -34,21 +29,17 @@ router.get('/profile', authenticateToken, async (req, res) => {
   }
 });
 
-// Rate content (movie or TV show)
 router.post('/rate', authenticateToken, async (req, res) => {
   try {
     const { contentId, movieId, contentType = 'movie', category = 'hollywood', rating, review } = req.body;
     const userId = req.user.id;
 
-    // Support both old movieId and new contentId for backward compatibility
     let actualContentId = contentId || movieId;
 
-    // Extract numeric ID if slug is present (e.g., "20453-3-idiots" -> "20453")
     if (typeof actualContentId === 'string') {
       actualContentId = actualContentId.split('-')[0];
     }
 
-    // Convert to integer
     actualContentId = parseInt(actualContentId);
 
     if (!actualContentId || !rating) {
@@ -63,14 +54,12 @@ router.post('/rate', authenticateToken, async (req, res) => {
       return res.status(400).json({ error: 'Invalid content type' });
     }
 
-    // First, try to update existing rating
     const updateResult = await query(
       `UPDATE ratings SET rating = $1, review = $2, category = $3, timestamp = CURRENT_TIMESTAMP
        WHERE user_id = $4 AND content_id = $5 AND content_type = $6`,
       [rating, review, category, userId, actualContentId, contentType]
     );
 
-    // If no rows were updated, insert a new rating
     if (updateResult.rowCount === 0) {
       await query(
         `INSERT INTO ratings (user_id, content_id, content_type, category, rating, review)
@@ -86,7 +75,6 @@ router.post('/rate', authenticateToken, async (req, res) => {
   }
 });
 
-// Get user's ratings
 router.get('/ratings', authenticateToken, async (req, res) => {
   try {
     const userId = req.user.id;
@@ -120,21 +108,17 @@ router.get('/ratings', authenticateToken, async (req, res) => {
   }
 });
 
-// Add to watchlist
 router.post('/watchlist', authenticateToken, async (req, res) => {
   try {
     const { contentId, movieId, contentType = 'movie', category = 'hollywood' } = req.body;
     const userId = req.user.id;
 
-    // Support both old movieId and new contentId for backward compatibility
     let actualContentId = contentId || movieId;
 
-    // Extract numeric ID if slug is present
     if (typeof actualContentId === 'string') {
       actualContentId = actualContentId.split('-')[0];
     }
 
-    // Convert to integer
     actualContentId = parseInt(actualContentId);
 
     if (!actualContentId) {
@@ -145,13 +129,11 @@ router.post('/watchlist', authenticateToken, async (req, res) => {
       return res.status(400).json({ error: 'Invalid content type' });
     }
 
-    // Check if already in watchlist
     const existingResult = await query(
       'SELECT 1 FROM watchlist WHERE user_id = $1 AND content_id = $2 AND content_type = $3',
       [userId, actualContentId, contentType]
     );
 
-    // Only insert if not already in watchlist
     if (existingResult.rows.length === 0) {
       await query(
         'INSERT INTO watchlist (user_id, content_id, content_type, category) VALUES ($1, $2, $3, $4)',
@@ -166,19 +148,24 @@ router.post('/watchlist', authenticateToken, async (req, res) => {
   }
 });
 
-// Remove from watchlist
 router.delete('/watchlist/:contentId/:contentType?', authenticateToken, async (req, res) => {
   try {
     let { contentId, contentType = 'movie' } = req.params;
     const userId = req.user.id;
 
-    // Extract numeric ID if slug is present
     if (typeof contentId === 'string') {
       contentId = contentId.split('-')[0];
     }
 
-    // Convert to integer
-    contentId = parseInt(contentId);
+    contentId = parseInt(contentId, 10);
+
+    if (!contentId || Number.isNaN(contentId)) {
+      return res.status(400).json({ error: 'Invalid content ID' });
+    }
+
+    if (!['movie', 'tv'].includes(contentType)) {
+      return res.status(400).json({ error: 'Invalid content type' });
+    }
 
     await query(
       'DELETE FROM watchlist WHERE user_id = $1 AND content_id = $2 AND content_type = $3',
@@ -192,25 +179,6 @@ router.delete('/watchlist/:contentId/:contentType?', authenticateToken, async (r
   }
 });
 
-// Legacy route for backward compatibility
-router.delete('/watchlist/:movieId', authenticateToken, async (req, res) => {
-  try {
-    const { movieId } = req.params;
-    const userId = req.user.id;
-
-    await query(
-      'DELETE FROM watchlist WHERE user_id = $1 AND content_id = $2 AND content_type = $3',
-      [userId, movieId, 'movie']
-    );
-
-    res.json({ message: 'Movie removed from watchlist' });
-  } catch (error) {
-    console.error('Error removing from watchlist:', error);
-    res.status(500).json({ error: 'Failed to remove from watchlist' });
-  }
-});
-
-// Get user's watchlist
 router.get('/watchlist', authenticateToken, async (req, res) => {
   try {
     const userId = req.user.id;
@@ -232,7 +200,6 @@ router.get('/watchlist', authenticateToken, async (req, res) => {
       [userId]
     );
 
-    // Transform the data to match frontend expectations
     const movies = result.rows.map(row => ({
       id: row.movie_id,
       title: row.title,
@@ -257,20 +224,25 @@ router.get('/watchlist', authenticateToken, async (req, res) => {
   }
 });
 
-// Check if content is in watchlist (new unified endpoint)
 router.get('/watchlist/check/:contentId', authenticateToken, async (req, res) => {
   try {
     let { contentId } = req.params;
     const { contentType = 'movie' } = req.query;
     const userId = req.user.id;
 
-    // Extract numeric ID if slug is present
     if (typeof contentId === 'string') {
       contentId = contentId.split('-')[0];
     }
 
-    // Convert to integer
-    contentId = parseInt(contentId);
+    contentId = parseInt(contentId, 10);
+
+    if (!contentId || Number.isNaN(contentId)) {
+      return res.status(400).json({ error: 'Invalid content ID' });
+    }
+
+    if (!['movie', 'tv'].includes(contentType)) {
+      return res.status(400).json({ error: 'Invalid content type' });
+    }
 
     const result = await query(
       'SELECT 1 FROM watchlist WHERE user_id = $1 AND content_id = $2 AND content_type = $3',
@@ -284,38 +256,21 @@ router.get('/watchlist/check/:contentId', authenticateToken, async (req, res) =>
   }
 });
 
-// Legacy endpoint for backward compatibility
-router.get('/watchlist/check/:movieId', authenticateToken, async (req, res) => {
-  try {
-    const { movieId } = req.params;
-    const userId = req.user.id;
-
-    const result = await query(
-      'SELECT 1 FROM watchlist WHERE user_id = $1 AND content_id = $2 AND content_type = $3',
-      [userId, movieId, 'movie']
-    );
-
-    res.json({ inWatchlist: result.rows.length > 0 });
-  } catch (error) {
-    console.error('Error checking watchlist:', error);
-    res.status(500).json({ error: 'Failed to check watchlist' });
-  }
-});
-
-// Get user's rating for content (new unified endpoint)
 router.get('/rating/:contentId', authenticateToken, async (req, res) => {
   try {
     let { contentId } = req.params;
     const { contentType = 'movie' } = req.query;
     const userId = req.user.id;
 
-    // Extract numeric ID if slug is present
     if (typeof contentId === 'string') {
       contentId = contentId.split('-')[0];
     }
 
-    // Convert to integer
-    contentId = parseInt(contentId);
+    contentId = parseInt(contentId, 10);
+
+    if (!contentId || Number.isNaN(contentId)) {
+      return res.status(400).json({ error: 'Invalid content ID' });
+    }
 
     const result = await query(
       'SELECT rating, review, timestamp FROM ratings WHERE user_id = $1 AND content_id = $2 AND content_type = $3',

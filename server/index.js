@@ -5,7 +5,7 @@ require('dotenv').config();
 
 const { initializeDatabase } = require('./database/connection');
 
-// Import routes
+
 const authRoutes = require('./routes/auth');
 const movieRoutes = require('./routes/movies');
 const contentRoutes = require('./routes/content');
@@ -16,7 +16,7 @@ const preferencesRoutes = require('./routes/preferences');
 const app = express();
 const PORT = process.env.PORT || 10000;
 
-// Middleware
+
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:3001',
@@ -24,14 +24,14 @@ const allowedOrigins = [
   'https://filmfusion-live.netlify.app'
 ];
 
-// Add CORS_ORIGIN from environment if available
+
 if (process.env.CORS_ORIGIN) {
   allowedOrigins.push(...process.env.CORS_ORIGIN.split(','));
 }
 
 app.use(cors({
   origin: function (origin, callback) {
-    // Allow requests with no origin (like mobile apps or curl requests)
+
     if (!origin) return callback(null, true);
 
     if (allowedOrigins.indexOf(origin) !== -1) {
@@ -52,7 +52,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Routes
+
 app.use('/api/auth', authRoutes);
 app.use('/api/movies', movieRoutes);
 app.use('/api/content', contentRoutes);
@@ -60,30 +60,30 @@ app.use('/api/users', userRoutes);
 app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/preferences', preferencesRoutes);
 
-// Health check endpoint
+
 app.get('/api/health', (req, res) => {
-  res.json({ 
-    status: 'OK', 
+  res.json({
+    status: 'OK',
     timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV 
+    environment: process.env.NODE_ENV
   });
 });
 
-// Error handling middleware
+
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ 
+  res.status(500).json({
     error: 'Something went wrong!',
     message: process.env.NODE_ENV === 'development' ? err.message : 'Internal server error'
   });
 });
 
-// 404 handler
+
 app.use('*', (req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-// Initialize database and start server
+
 const startServer = async () => {
   try {
     console.log('🔄 Starting FilmFusion server...');

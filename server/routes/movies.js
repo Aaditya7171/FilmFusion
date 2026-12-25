@@ -8,7 +8,6 @@ const router = express.Router();
 const TMDB_BASE_URL = process.env.TMDB_BASE_URL;
 const TMDB_API_KEY = process.env.TMDB_API_KEY;
 
-// Helper function to make TMDB API calls
 const tmdbRequest = async (endpoint, params = {}) => {
   try {
     const response = await axios.get(`${TMDB_BASE_URL}${endpoint}`, {
@@ -24,7 +23,6 @@ const tmdbRequest = async (endpoint, params = {}) => {
   }
 };
 
-// Cache movie data in database (updated to use content_cache)
 const cacheMovie = async (movie) => {
   try {
     await query(
@@ -48,7 +46,7 @@ const cacheMovie = async (movie) => {
       [
         movie.id,
         'movie',
-        'hollywood', // Default category for movies
+        'hollywood',
         movie.title || 'Unknown Title',
         movie.overview || '',
         movie.poster_path,
@@ -67,15 +65,13 @@ const cacheMovie = async (movie) => {
   }
 };
 
-// Get trending movies
 router.get('/trending', optionalAuth, async (req, res) => {
   try {
     const { page = 1 } = req.query;
     const data = await tmdbRequest('/trending/movie/week', { page });
-    
-    // Cache movies in background
+
     data.results.forEach(movie => cacheMovie(movie));
-    
+
     res.json(data);
   } catch (error) {
     console.error('Error fetching trending movies:', error);
@@ -83,14 +79,13 @@ router.get('/trending', optionalAuth, async (req, res) => {
   }
 });
 
-// Get popular movies
 router.get('/popular', optionalAuth, async (req, res) => {
   try {
     const { page = 1 } = req.query;
     const data = await tmdbRequest('/movie/popular', { page });
-    
+
     data.results.forEach(movie => cacheMovie(movie));
-    
+
     res.json(data);
   } catch (error) {
     console.error('Error fetching popular movies:', error);
@@ -98,22 +93,21 @@ router.get('/popular', optionalAuth, async (req, res) => {
   }
 });
 
-// Search movies
 router.get('/search', optionalAuth, async (req, res) => {
   try {
     const { query: searchQuery, page = 1 } = req.query;
-    
+
     if (!searchQuery) {
       return res.status(400).json({ error: 'Search query is required' });
     }
-    
-    const data = await tmdbRequest('/search/movie', { 
-      query: searchQuery, 
-      page 
+
+    const data = await tmdbRequest('/search/movie', {
+      query: searchQuery,
+      page
     });
-    
+
     data.results.forEach(movie => cacheMovie(movie));
-    
+
     res.json(data);
   } catch (error) {
     console.error('Error searching movies:', error);
@@ -121,24 +115,6 @@ router.get('/search', optionalAuth, async (req, res) => {
   }
 });
 
-// Get movie details
-router.get('/:id', optionalAuth, async (req, res) => {
-  try {
-    const { id } = req.params;
-    const data = await tmdbRequest(`/movie/${id}`, {
-      append_to_response: 'credits,videos,similar'
-    });
-    
-    await cacheMovie(data);
-    
-    res.json(data);
-  } catch (error) {
-    console.error('Error fetching movie details:', error);
-    res.status(500).json({ error: 'Failed to fetch movie details' });
-  }
-});
-
-// Get movie genres
 router.get('/genres/list', async (req, res) => {
   try {
     const data = await tmdbRequest('/genre/movie/list');
@@ -149,7 +125,6 @@ router.get('/genres/list', async (req, res) => {
   }
 });
 
-// Discover movies with filters
 router.get('/discover/movies', optionalAuth, async (req, res) => {
   try {
     const {
@@ -160,7 +135,7 @@ router.get('/discover/movies', optionalAuth, async (req, res) => {
       vote_average_gte,
       vote_average_lte
     } = req.query;
-    
+
     const params = {
       page,
       sort_by,
@@ -169,22 +144,37 @@ router.get('/discover/movies', optionalAuth, async (req, res) => {
       'vote_average.gte': vote_average_gte,
       'vote_average.lte': vote_average_lte
     };
-    
-    // Remove undefined values
+
     Object.keys(params).forEach(key => {
       if (params[key] === undefined) {
         delete params[key];
       }
     });
-    
+
     const data = await tmdbRequest('/discover/movie', params);
-    
+
     data.results.forEach(movie => cacheMovie(movie));
-    
+
     res.json(data);
   } catch (error) {
     console.error('Error discovering movies:', error);
     res.status(500).json({ error: 'Failed to discover movies' });
+  }
+});
+
+router.get('/:id', optionalAuth, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const data = await tmdbRequest(`/movie/${id}`, {
+      append_to_response: 'credits,videos,similar'
+    });
+
+    await cacheMovie(data);
+
+    res.json(data);
+  } catch (error) {
+    console.error('Error fetching movie details:', error);
+    res.status(500).json({ error: 'Failed to fetch movie details' });
   }
 });
 
