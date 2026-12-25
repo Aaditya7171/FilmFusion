@@ -17,33 +17,33 @@ const HomeSkeleton = () => {
       transition={{ duration: 0.6 }}
       style={{ marginBottom: '48px' }}
     >
-      {/* Category Header */}
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'space-between', 
+      {}
+      <div style={{
+        display: 'flex',
+        justifyContent: 'space-between',
         alignItems: 'center',
         marginBottom: '24px'
       }}>
         <div>
-          <Skeleton 
-            height={32} 
-            width={200} 
-            style={{ borderRadius: '6px', marginBottom: '8px' }} 
+          <Skeleton
+            height={32}
+            width={200}
+            style={{ borderRadius: '6px', marginBottom: '8px' }}
           />
-          <Skeleton 
-            height={18} 
-            width={300} 
-            style={{ borderRadius: '4px' }} 
+          <Skeleton
+            height={18}
+            width={300}
+            style={{ borderRadius: '4px' }}
           />
         </div>
-        <Skeleton 
-          height={40} 
-          width={120} 
-          style={{ borderRadius: '8px' }} 
+        <Skeleton
+          height={40}
+          width={120}
+          style={{ borderRadius: '8px' }}
         />
       </div>
 
-      {/* Movie Cards Grid */}
+      {}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
@@ -63,31 +63,31 @@ const HomeSkeleton = () => {
               transition: 'all 0.3s ease'
             }}
           >
-            {/* Movie Poster */}
+            {}
             <div style={{ marginBottom: '12px' }}>
-              <Skeleton 
-                height={280} 
-                style={{ 
+              <Skeleton
+                height={280}
+                style={{
                   borderRadius: '8px',
                   display: 'block'
-                }} 
+                }}
               />
             </div>
 
-            {/* Movie Title */}
+            {}
             <div style={{ marginBottom: '8px' }}>
               <Skeleton height={20} style={{ borderRadius: '4px' }} />
             </div>
 
-            {/* Movie Category */}
+            {}
             <div style={{ marginBottom: '12px' }}>
               <Skeleton height={16} width="60%" style={{ borderRadius: '4px' }} />
             </div>
 
-            {/* Rating and Rate Button */}
-            <div style={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
+            {}
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
               alignItems: 'center',
               marginBottom: '8px'
             }}>
@@ -95,9 +95,9 @@ const HomeSkeleton = () => {
               <Skeleton height={32} width={40} style={{ borderRadius: '6px' }} />
             </div>
 
-            {/* Action Buttons */}
-            <div style={{ 
-              display: 'flex', 
+            {}
+            <div style={{
+              display: 'flex',
               gap: '8px',
               marginTop: '12px'
             }}>
@@ -112,12 +112,12 @@ const HomeSkeleton = () => {
 
   return (
     <SkeletonTheme baseColor={skeletonBaseColor} highlightColor={skeletonHighlightColor}>
-      <div style={{ 
+      <div style={{
         minHeight: '100vh',
         backgroundColor: 'var(--bg-primary)',
         padding: '0'
       }}>
-        {/* Hero Section Skeleton */}
+        {}
         <motion.section
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -130,27 +130,27 @@ const HomeSkeleton = () => {
           }}
         >
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <Skeleton 
-              height={48} 
-              width="80%" 
-              style={{ 
-                borderRadius: '8px', 
+            <Skeleton
+              height={48}
+              width="80%"
+              style={{
+                borderRadius: '8px',
                 marginBottom: '16px',
                 margin: '0 auto 16px auto'
-              }} 
+              }}
             />
-            <Skeleton 
-              height={24} 
-              width="60%" 
-              style={{ 
+            <Skeleton
+              height={24}
+              width="60%"
+              style={{
                 borderRadius: '6px',
                 margin: '0 auto'
-              }} 
+              }}
             />
           </div>
         </motion.section>
 
-        {/* Content Sections */}
+        {}
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 16px' }}>
           <CategorySkeleton title="Bollywood" />
           <CategorySkeleton title="Hollywood" />

@@ -58,7 +58,7 @@ export const getMovieUrl = (movieId, title) => {
 export const searchMovies = (movies, query) => {
   if (!query) return movies;
   const searchTerm = query.toLowerCase();
-  return movies.filter(movie => 
+  return movies.filter(movie =>
     movie.title?.toLowerCase().includes(searchTerm) ||
     movie.overview?.toLowerCase().includes(searchTerm)
   );
@@ -66,7 +66,7 @@ export const searchMovies = (movies, query) => {
 
 export const sortMovies = (movies, sortBy) => {
   const sorted = [...movies];
-  
+
   switch (sortBy) {
     case 'title':
       return sorted.sort((a, b) => a.title.localeCompare(b.title));

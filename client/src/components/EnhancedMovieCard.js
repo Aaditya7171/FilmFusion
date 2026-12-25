@@ -13,13 +13,13 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
   useEffect(() => {
     const fetchUserData = async () => {
       if (!isAuthenticated || !movie.id) return;
-      
+
       try {
         const [ratingResponse, watchlistResponse] = await Promise.all([
           userAPI.getUserRating(movie.id),
           userAPI.checkWatchlist(movie.id)
         ]);
-        
+
         setUserRating(ratingResponse.data.rating || 0);
         setInWatchlist(watchlistResponse.data.inWatchlist);
       } catch (error) {
@@ -32,7 +32,7 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
 
   const handleRate = async (rating) => {
     if (!isAuthenticated) return;
-    
+
     setLoading(true);
     try {
       await userAPI.rateMovie(movie.id, rating);
@@ -46,7 +46,7 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
 
   const handleWatchlistToggle = async () => {
     if (!isAuthenticated) return;
-    
+
     setLoading(true);
     try {
       if (inWatchlist) {
@@ -63,7 +63,7 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
     }
   };
 
-  const imageUrl = movie.poster_path 
+  const imageUrl = movie.poster_path
     ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
     : '/placeholder-movie.jpg';
 
@@ -87,8 +87,8 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
             onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
           />
         </Link>
-        
-        {/* Watchlist Button */}
+
+        {}
         {showWatchlist && isAuthenticated && (
           <button
             onClick={handleWatchlistToggle}
@@ -115,7 +115,7 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
           </button>
         )}
 
-        {/* Rating Badge */}
+        {}
         <div style={{
           position: 'absolute',
           top: '8px',
@@ -149,7 +149,7 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
             {movie.title}
           </h3>
         </Link>
-        
+
         <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '12px' }}>
           {movie.release_date ? new Date(movie.release_date).getFullYear() : 'Unknown'}
         </p>
@@ -168,7 +168,7 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
           </p>
         )}
 
-        {/* User Rating */}
+        {}
         {showRating && isAuthenticated && (
           <div style={{
             marginTop: '12px',
@@ -189,7 +189,5 @@ const EnhancedMovieCard = ({ movie, showRating = true, showWatchlist = true }) =
     </div>
   );
 };
-
-
 
 export default EnhancedMovieCard;

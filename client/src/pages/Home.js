@@ -44,8 +44,6 @@ const Home = () => {
     fetchHomeData();
   }, [isAuthenticated]);
 
-
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
@@ -60,7 +58,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Hero Section */}
+      {}
       <section className="bg-gradient-to-r from-primary-600 to-primary-800 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -90,7 +88,7 @@ const Home = () => {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Personalized Recommendations */}
+        {}
         {isAuthenticated && recommendations.length > 0 && (
           <motion.section
             initial={{ opacity: 0, y: 20 }}
@@ -116,7 +114,7 @@ const Home = () => {
           </motion.section>
         )}
 
-        {/* Trending Movies */}
+        {}
         <motion.section
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -141,7 +139,7 @@ const Home = () => {
           </div>
         </motion.section>
 
-        {/* Popular Movies */}
+        {}
         <motion.section
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -166,7 +164,7 @@ const Home = () => {
           </div>
         </motion.section>
 
-        {/* Features Section */}
+        {}
         {!isAuthenticated && (
           <motion.section
             initial={{ opacity: 0, y: 20 }}

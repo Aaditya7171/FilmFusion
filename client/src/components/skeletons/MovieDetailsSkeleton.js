@@ -12,11 +12,11 @@ const MovieDetailsSkeleton = () => {
 
   return (
     <SkeletonTheme baseColor={skeletonBaseColor} highlightColor={skeletonHighlightColor}>
-      <div style={{ 
+      <div style={{
         minHeight: '100vh',
         backgroundColor: 'var(--bg-primary)'
       }}>
-        {/* Hero Section with Backdrop */}
+        {}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -39,52 +39,52 @@ const MovieDetailsSkeleton = () => {
             gap: '32px',
             alignItems: 'center'
           }}>
-            {/* Movie Poster */}
+            {}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <Skeleton 
-                height={450} 
-                style={{ 
+              <Skeleton
+                height={450}
+                style={{
                   borderRadius: '12px',
                   display: 'block'
-                }} 
+                }}
               />
             </motion.div>
 
-            {/* Movie Info */}
+            {}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               style={{ color: 'white' }}
             >
-              <Skeleton 
-                height={40} 
-                width="80%" 
-                style={{ borderRadius: '6px', marginBottom: '16px' }} 
+              <Skeleton
+                height={40}
+                width="80%"
+                style={{ borderRadius: '6px', marginBottom: '16px' }}
               />
-              <Skeleton 
-                height={20} 
-                width="40%" 
-                style={{ borderRadius: '4px', marginBottom: '16px' }} 
+              <Skeleton
+                height={20}
+                width="40%"
+                style={{ borderRadius: '4px', marginBottom: '16px' }}
               />
-              <Skeleton 
-                height={16} 
-                width="60%" 
-                style={{ borderRadius: '4px', marginBottom: '24px' }} 
+              <Skeleton
+                height={16}
+                width="60%"
+                style={{ borderRadius: '4px', marginBottom: '24px' }}
               />
-              
-              {/* Action Buttons */}
+
+              {}
               <div style={{ display: 'flex', gap: '16px', marginBottom: '24px' }}>
                 <Skeleton height={48} width={120} style={{ borderRadius: '8px' }} />
                 <Skeleton height={48} width={48} style={{ borderRadius: '8px' }} />
                 <Skeleton height={48} width={48} style={{ borderRadius: '8px' }} />
               </div>
 
-              {/* Rating Section */}
+              {}
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <Skeleton height={24} width="30%" style={{ borderRadius: '4px' }} />
                 <Skeleton height={32} width={150} style={{ borderRadius: '6px' }} />
@@ -93,42 +93,42 @@ const MovieDetailsSkeleton = () => {
           </div>
         </motion.div>
 
-        {/* Content Section */}
-        <div style={{ 
-          maxWidth: '1280px', 
-          margin: '0 auto', 
-          padding: '48px 16px' 
+        {}
+        <div style={{
+          maxWidth: '1280px',
+          margin: '0 auto',
+          padding: '48px 16px'
         }}>
-          {/* Overview */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
             style={{ marginBottom: '48px' }}
           >
-            <Skeleton 
-              height={28} 
-              width={150} 
-              style={{ borderRadius: '6px', marginBottom: '16px' }} 
+            <Skeleton
+              height={28}
+              width={150}
+              style={{ borderRadius: '6px', marginBottom: '16px' }}
             />
-            <Skeleton 
-              height={18} 
-              count={4} 
-              style={{ borderRadius: '4px', marginBottom: '8px' }} 
+            <Skeleton
+              height={18}
+              count={4}
+              style={{ borderRadius: '4px', marginBottom: '8px' }}
             />
           </motion.div>
 
-          {/* Cast Section */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.8 }}
             style={{ marginBottom: '48px' }}
           >
-            <Skeleton 
-              height={28} 
-              width={100} 
-              style={{ borderRadius: '6px', marginBottom: '24px' }} 
+            <Skeleton
+              height={28}
+              width={100}
+              style={{ borderRadius: '6px', marginBottom: '24px' }}
             />
             <div style={{
               display: 'grid',
@@ -137,13 +137,13 @@ const MovieDetailsSkeleton = () => {
             }}>
               {Array.from({ length: 6 }).map((_, index) => (
                 <div key={index} style={{ textAlign: 'center' }}>
-                  <Skeleton 
-                    height={120} 
-                    style={{ 
+                  <Skeleton
+                    height={120}
+                    style={{
                       borderRadius: '50%',
                       marginBottom: '8px',
                       display: 'block'
-                    }} 
+                    }}
                   />
                   <Skeleton height={16} style={{ borderRadius: '4px', marginBottom: '4px' }} />
                   <Skeleton height={14} width="80%" style={{ borderRadius: '4px' }} />
@@ -152,16 +152,16 @@ const MovieDetailsSkeleton = () => {
             </div>
           </motion.div>
 
-          {/* Similar Movies */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.0 }}
           >
-            <Skeleton 
-              height={28} 
-              width={200} 
-              style={{ borderRadius: '6px', marginBottom: '24px' }} 
+            <Skeleton
+              height={28}
+              width={200}
+              style={{ borderRadius: '6px', marginBottom: '24px' }}
             />
             <div style={{
               display: 'grid',
@@ -178,13 +178,13 @@ const MovieDetailsSkeleton = () => {
                     border: '1px solid var(--border-primary)'
                   }}
                 >
-                  <Skeleton 
-                    height={240} 
-                    style={{ 
+                  <Skeleton
+                    height={240}
+                    style={{
                       borderRadius: '8px',
                       marginBottom: '12px',
                       display: 'block'
-                    }} 
+                    }}
                   />
                   <Skeleton height={18} style={{ borderRadius: '4px', marginBottom: '8px' }} />
                   <Skeleton height={14} width="60%" style={{ borderRadius: '4px' }} />

@@ -22,7 +22,7 @@ const ForYou = () => {
       fetchRecommendations();
       fetchUserStats();
     }
-  }, [isAuthenticated, page]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, page]);
 
   const fetchRecommendations = async () => {
     try {
@@ -110,7 +110,7 @@ const ForYou = () => {
   return (
     <div style={{ minHeight: '100vh', padding: '32px 16px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-        {/* Header */}
+        {}
         <div style={{ marginBottom: '32px' }}>
           <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '8px' }}>
             For You
@@ -120,7 +120,7 @@ const ForYou = () => {
           </p>
         </div>
 
-        {/* User Stats */}
+        {}
         <div style={{
           marginBottom: '32px',
           padding: '24px',

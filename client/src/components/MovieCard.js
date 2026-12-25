@@ -32,8 +32,6 @@ const MovieCard = ({ movie, showRating = true, showWatchlist = true }) => {
     fetchUserData();
   }, [isAuthenticated, movie.id]);
 
-
-
   const handleRate = async (rating) => {
     if (!isAuthenticated) return;
 
@@ -89,7 +87,7 @@ const MovieCard = ({ movie, showRating = true, showWatchlist = true }) => {
           />
         </Link>
 
-        {/* Watchlist Button */}
+        {}
         {showWatchlist && isAuthenticated && (
           <motion.button
             style={{
@@ -118,7 +116,7 @@ const MovieCard = ({ movie, showRating = true, showWatchlist = true }) => {
           </motion.button>
         )}
 
-        {/* Rating Badge */}
+        {}
         <div style={{
           position: 'absolute',
           top: '8px',
@@ -179,7 +177,7 @@ const MovieCard = ({ movie, showRating = true, showWatchlist = true }) => {
           </p>
         )}
 
-        {/* User Rating */}
+        {}
         {showRating && isAuthenticated && (
           <div style={{
             marginTop: '12px',

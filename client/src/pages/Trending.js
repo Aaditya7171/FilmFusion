@@ -13,15 +13,14 @@ const Trending = () => {
     const fetchTrendingContent = async () => {
       try {
         setLoading(true);
-        // Fetch trending content from different categories
+
         const categories = ['hollywood', 'bollywood', 'k_drama', 'web_series', 'anime', 'south'];
-        const promises = categories.map(category => 
+        const promises = categories.map(category =>
           contentAPI.getByCategory(category, 1)
         );
-        
+
         const responses = await Promise.all(promises);
-        
-        // Combine all trending content
+
         const allContent = [];
         responses.forEach(response => {
           if (response.data && response.data.results) {
@@ -29,18 +28,16 @@ const Trending = () => {
           }
         });
 
-        // Remove duplicates based on ID and content type
         const uniqueContent = allContent.filter((item, index, self) =>
           index === self.findIndex(t =>
             t.id === item.id && t.content_type === item.content_type
           )
         );
 
-        // Sort by popularity and take top 20
         const sortedContent = uniqueContent
           .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
           .slice(0, 20);
-        
+
         setTrendingContent(sortedContent);
       } catch (error) {
         console.error('Error fetching trending content:', error);
@@ -59,10 +56,10 @@ const Trending = () => {
 
   if (error) {
     return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
+      <div style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
         minHeight: '60vh',
         color: 'var(--text-primary)'
       }}>
@@ -72,14 +69,14 @@ const Trending = () => {
   }
 
   return (
-    <div style={{ 
-      maxWidth: '1280px', 
-      margin: '0 auto', 
+    <div style={{
+      maxWidth: '1280px',
+      margin: '0 auto',
       padding: '48px 16px',
       backgroundColor: 'var(--bg-primary)',
       minHeight: '100vh'
     }}>
-      {/* Header */}
+      {}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -103,7 +100,7 @@ const Trending = () => {
         </p>
       </motion.div>
 
-      {/* Trending Content Grid */}
+      {}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

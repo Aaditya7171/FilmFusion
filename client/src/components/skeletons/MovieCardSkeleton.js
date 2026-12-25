@@ -22,31 +22,31 @@ const MovieCardSkeleton = ({ count = 1 }) => {
             transition: 'all 0.3s ease'
           }}
         >
-          {/* Movie Poster */}
+          {}
           <div style={{ marginBottom: '12px' }}>
-            <Skeleton 
-              height={280} 
-              style={{ 
+            <Skeleton
+              height={280}
+              style={{
                 borderRadius: '8px',
                 display: 'block'
-              }} 
+              }}
             />
           </div>
 
-          {/* Movie Title */}
+          {}
           <div style={{ marginBottom: '8px' }}>
             <Skeleton height={20} style={{ borderRadius: '4px' }} />
           </div>
 
-          {/* Movie Category */}
+          {}
           <div style={{ marginBottom: '12px' }}>
             <Skeleton height={16} width="60%" style={{ borderRadius: '4px' }} />
           </div>
 
-          {/* Rating and Rate Button */}
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'space-between', 
+          {}
+          <div style={{
+            display: 'flex',
+            justifyContent: 'space-between',
             alignItems: 'center',
             marginBottom: '8px'
           }}>
@@ -54,9 +54,9 @@ const MovieCardSkeleton = ({ count = 1 }) => {
             <Skeleton height={32} width={40} style={{ borderRadius: '6px' }} />
           </div>
 
-          {/* Action Buttons */}
-          <div style={{ 
-            display: 'flex', 
+          {}
+          <div style={{
+            display: 'flex',
             gap: '8px',
             marginTop: '12px'
           }}>

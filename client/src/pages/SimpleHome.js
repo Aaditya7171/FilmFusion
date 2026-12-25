@@ -60,7 +60,7 @@ const SimpleHome = () => {
 
   return (
     <div style={{ minHeight: '100vh' }}>
-      {/* Hero Section */}
+      {}
       <section style={{
         background: theme === 'dark'
           ? 'linear-gradient(135deg, #8b5cf6 0%, #a78bfa 50%, #c084fc 100%)'
@@ -94,7 +94,7 @@ const SimpleHome = () => {
       </section>
 
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '48px 16px' }}>
-        {/* Personalized Recommendations */}
+        {}
         {isAuthenticated && recommendations.length > 0 && (
           <section style={{ marginBottom: '64px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
@@ -120,7 +120,7 @@ const SimpleHome = () => {
           </section>
         )}
 
-        {/* Trending Movies */}
+        {}
         <section style={{ marginBottom: '64px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
             <h2 style={{ fontSize: '32px', fontWeight: 'bold' }}>
@@ -144,7 +144,7 @@ const SimpleHome = () => {
           </div>
         </section>
 
-        {/* Popular Movies */}
+        {}
         <section style={{ marginBottom: '64px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
             <h2 style={{ fontSize: '32px', fontWeight: 'bold' }}>
@@ -168,7 +168,7 @@ const SimpleHome = () => {
           </div>
         </section>
 
-        {/* Features Section */}
+        {}
         {!isAuthenticated && (
           <section style={{ padding: '64px 0' }}>
             <h2 style={{ fontSize: '32px', fontWeight: 'bold', textAlign: 'center', marginBottom: '48px' }}>
@@ -249,7 +249,5 @@ const SimpleHome = () => {
     </div>
   );
 };
-
-
 
 export default SimpleHome;

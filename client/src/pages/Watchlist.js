@@ -16,7 +16,7 @@ const Watchlist = () => {
     if (isAuthenticated) {
       fetchWatchlist();
     }
-  }, [isAuthenticated, page]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, page]);
 
   const fetchWatchlist = async () => {
     try {
@@ -84,7 +84,7 @@ const Watchlist = () => {
   return (
     <div style={{ minHeight: '100vh', padding: '32px 16px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-        {/* Header */}
+        {}
         <div style={{ marginBottom: '32px' }}>
           <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '8px' }}>
             My Watchlist
@@ -131,7 +131,7 @@ const Watchlist = () => {
           </div>
         ) : (
           <>
-            {/* Movies Grid */}
+            {}
             <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
@@ -149,7 +149,7 @@ const Watchlist = () => {
               ))}
             </div>
 
-            {/* Load More Button */}
+            {}
             {hasMore && (
               <div style={{ textAlign: 'center' }}>
                 <button
@@ -169,7 +169,7 @@ const Watchlist = () => {
           </>
         )}
 
-        {/* Stats Section */}
+        {}
         {movies.length > 0 && (
           <div style={{
             marginTop: '48px',

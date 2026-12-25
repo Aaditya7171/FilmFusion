@@ -6,9 +6,8 @@
   box-sizing: border-box;
 }
 
-/* CSS Variables for themes */
 :root {
-  /* Light theme - Red and white */
+
   --bg-primary: #ffffff;
   --bg-secondary: #fef2f2;
   --bg-tertiary: #fee2e2;
@@ -25,7 +24,7 @@
 }
 
 .dark {
-  /* Dark theme - Purple shades */
+
   --bg-primary: #0f0b1a;
   --bg-secondary: #1a1625;
   --bg-tertiary: #252030;
@@ -56,7 +55,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Enhanced Button Styles with Animations */
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   color: white;
@@ -125,7 +123,6 @@ html {
   box-shadow: 0 4px 15px var(--shadow-light);
 }
 
-/* Enhanced Card Styles */
 .card {
   background-color: var(--bg-primary);
   border-radius: 16px;
@@ -147,7 +144,6 @@ html {
   border-color: var(--accent-primary);
 }
 
-/* Animations */
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
@@ -228,7 +224,6 @@ html {
   transform: scaleX(1);
 }
 
-/* Enhanced Input Field Styles */
 .input-field {
   width: 100%;
   padding: 14px 16px;
@@ -257,7 +252,6 @@ html {
   color: transparent;
 }
 
-/* Utility Classes */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -272,7 +266,6 @@ html {
   overflow: hidden;
 }
 
-/* Enhanced Animations */
 @keyframes breathe {
 
   0%,
@@ -331,7 +324,6 @@ html {
   }
 }
 
-/* Animation Classes */
 .breathe {
   animation: breathe 3s ease-in-out infinite;
 }
@@ -348,7 +340,6 @@ html {
   animation: slideInRight 0.5s ease-out;
 }
 
-/* Enhanced Watchlist Button */
 .watchlist-btn {
   position: relative;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -367,7 +358,6 @@ html {
   animation: breathe 2s ease-in-out infinite;
 }
 
-/* Enhanced Star Rating */
 .star-rating {
   display: flex;
   gap: 4px;
@@ -395,7 +385,6 @@ html {
   animation: pulse-glow 1s ease-out;
 }
 
-/* Enhanced Interactive Elements */
 .interactive-element {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
@@ -406,7 +395,6 @@ html {
   box-shadow: 0 4px 20px var(--shadow-light);
 }
 
-/* Loading Shimmer Effect */
 .loading-shimmer {
   background: linear-gradient(
     90deg,
@@ -418,22 +406,18 @@ html {
   animation: shimmer 1.5s infinite;
 }
 
-/* Floating Animation */
 .float-animation {
   animation: float 3s ease-in-out infinite;
 }
 
-/* Bounce In Animation */
 .bounce-in {
   animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-/* Slide Up Animation */
 .slide-up {
   animation: slide-up 0.5s ease-out;
 }
 
-/* Enhanced Button Hover Effects */
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px var(--shadow-medium);
@@ -445,7 +429,6 @@ html {
   transition: transform 0.1s;
 }
 
-/* Theme-based Glow Effects */
 .glow-primary {
   box-shadow: 0 0 20px var(--accent-primary);
   animation: glow 2s ease-in-out infinite;
@@ -455,7 +438,6 @@ html {
   box-shadow: 0 0 15px var(--accent-secondary);
 }
 
-/* Enhanced Movie Card Animations */
 .movie-card {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   transform: translateY(0) scale(1);
@@ -474,7 +456,6 @@ html {
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Responsive Grid Improvements */
 .movies-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -496,7 +477,6 @@ html {
   }
 }
 
-/* Category Grid Responsive Design - 5 movies per row for full screen */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -529,7 +509,6 @@ html {
   }
 }
 
-/* Category Page Grid - Infinite scrolling grid for category pages */
 .category-page-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -558,7 +537,6 @@ html {
   }
 }
 
-/* Search Bar Animations */
 .search-suggestion {
   transition: all 0.2s ease;
   transform: translateX(0);
@@ -569,7 +547,6 @@ html {
   background-color: var(--bg-tertiary);
 }
 
-/* Loading States */
 .loading-spinner {
   animation: spin 1s linear infinite;
 }
@@ -583,7 +560,6 @@ html {
   }
 }
 
-/* Success/Error Message Animations */
 .success-message {
   animation: bounce-in 0.5s ease-out;
   background: linear-gradient(135deg, #10b981, #059669);
@@ -596,7 +572,6 @@ html {
   color: white;
 }
 
-/* Hero Section Animations */
 @keyframes gradient-shift {
   0%, 100% {
     background-position: 0% 50%;
@@ -643,30 +618,25 @@ html {
   }
 }
 
-/* Mobile Navigation Responsive Styles */
 @media (max-width: 768px) {
-  /* Show mobile controls on small screens */
+
   .mobile-controls {
     display: flex !important;
   }
 
-  /* Hide desktop navigation on small screens */
   .desktop-nav {
     display: none !important;
   }
 
-  /* Hide desktop controls on small screens */
   .desktop-controls {
     display: none !important;
   }
 
-  /* Ensure mobile search is properly visible */
   .mobile-controls .search-container {
     position: relative;
     z-index: 60;
   }
 
-  /* Mobile search expanded state */
   .mobile-controls .search-expanded {
     position: fixed;
     top: 72px;
@@ -680,7 +650,6 @@ html {
     padding: 8px;
   }
 
-  /* Mobile search input styling */
   .mobile-controls input[type="text"] {
     width: 100%;
     min-width: 200px;
@@ -692,14 +661,12 @@ html {
     color: var(--text-primary);
   }
 
-  /* Mobile search input focus */
   .mobile-controls input[type="text"]:focus {
     outline: none;
     border-color: var(--accent-primary);
     box-shadow: 0 0 0 3px var(--shadow-light);
   }
 
-  /* Mobile search suggestions */
   .mobile-controls .search-suggestions {
     position: absolute;
     top: 100%;
@@ -714,7 +681,6 @@ html {
     z-index: 70;
   }
 
-  /* Mobile logo adjustments */
   header a[href="/"] {
     font-size: 24px !important;
   }
@@ -724,17 +690,14 @@ html {
     height: 32px !important;
   }
 
-  /* Mobile header height adjustment */
   header > div > div {
     height: 64px !important;
   }
 
-  /* Ensure proper spacing for mobile controls */
   .mobile-controls {
     gap: 8px !important;
   }
 
-  /* Mobile hamburger button adjustments */
   .hamburger-button {
     min-width: 40px;
     min-height: 40px;
@@ -742,22 +705,19 @@ html {
 }
 
 @media (min-width: 769px) {
-  /* Hide mobile controls on larger screens */
+
   .mobile-controls {
     display: none !important;
   }
 
-  /* Show desktop navigation on larger screens */
   .desktop-nav {
     display: flex !important;
   }
 
-  /* Show desktop controls on larger screens */
   .desktop-controls {
     display: flex !important;
   }
 
-  /* Hide mobile menu on larger screens */
   .mobile-menu {
     display: none !important;
   }
@@ -767,7 +727,6 @@ html {
   }
 }
 
-/* Mobile Menu Animations */
 .mobile-menu {
   transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -785,12 +744,10 @@ html {
   }
 }
 
-/* Hamburger Menu Animation */
 .hamburger-button div {
   transform-origin: center;
 }
 
-/* Mobile Menu Scrollbar Styling */
 .mobile-menu::-webkit-scrollbar {
   width: 6px;
 }
@@ -808,7 +765,6 @@ html {
   background: var(--accent-hover);
 }
 
-/* Mobile Navigation Button Animations */
 .mobile-nav-button::before {
   content: '';
   position: absolute;
@@ -840,7 +796,6 @@ html {
   }
 }
 
-/* Category Component Styles */
 .category-component {
   background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
   border-radius: 20px;
@@ -943,7 +898,6 @@ html {
   }
 }
 
-/* Specific Category Styles */
 .category-bollywood {
   background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
   border: 2px solid #ff6b9d;
@@ -1046,7 +1000,6 @@ html {
   -webkit-text-fill-color: white;
 }
 
-/* Category Animation Effects */
 .category-component:hover .category-flag {
   animation: flagBounce 0.6s ease-in-out;
 }
@@ -1079,7 +1032,6 @@ html {
   }
 }
 
-/* Floating particles effect for categories */
 .category-component::after {
   content: '';
   position: absolute;
@@ -1105,7 +1057,6 @@ html {
   }
 }
 
-/* Desktop Navigation Button Styles */
 .desktop-nav a {
   position: relative;
   padding: 12px 20px !important;
@@ -1147,7 +1098,6 @@ html {
   transition: transform 0.1s;
 }
 
-/* Specific navbar button colors */
 .desktop-nav a:nth-child(1) {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -1192,7 +1142,6 @@ html {
   box-shadow: 0 8px 25px rgba(250, 112, 154, 0.5);
 }
 
-/* Navbar button pulse animation */
 @keyframes navPulse {
   0%, 100% {
     box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);

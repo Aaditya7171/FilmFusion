@@ -12,39 +12,39 @@ const TrendingSkeleton = () => {
 
   return (
     <SkeletonTheme baseColor={skeletonBaseColor} highlightColor={skeletonHighlightColor}>
-      <div style={{ 
+      <div style={{
         minHeight: '100vh',
         backgroundColor: 'var(--bg-primary)',
         padding: '32px 16px'
       }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          {/* Header */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             style={{ marginBottom: '32px' }}
           >
-            <Skeleton 
-              height={48} 
-              width={300} 
-              style={{ borderRadius: '8px', marginBottom: '12px' }} 
+            <Skeleton
+              height={48}
+              width={300}
+              style={{ borderRadius: '8px', marginBottom: '12px' }}
             />
-            <Skeleton 
-              height={20} 
-              width={500} 
-              style={{ borderRadius: '4px' }} 
+            <Skeleton
+              height={20}
+              width={500}
+              style={{ borderRadius: '4px' }}
             />
           </motion.div>
 
-          {/* Filter/Sort Options */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            style={{ 
-              display: 'flex', 
-              gap: '16px', 
+            style={{
+              display: 'flex',
+              gap: '16px',
               marginBottom: '32px',
               flexWrap: 'wrap'
             }}
@@ -54,7 +54,7 @@ const TrendingSkeleton = () => {
             <Skeleton height={40} width={140} style={{ borderRadius: '8px' }} />
           </motion.div>
 
-          {/* Content Grid */}
+          {}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -79,7 +79,7 @@ const TrendingSkeleton = () => {
                   transition: 'all 0.3s ease'
                 }}
               >
-                {/* Movie Poster */}
+                {}
                 <div style={{ marginBottom: '12px' }}>
                   <Skeleton
                     height={280}
@@ -90,17 +90,17 @@ const TrendingSkeleton = () => {
                   />
                 </div>
 
-                {/* Movie Title */}
+                {}
                 <div style={{ marginBottom: '8px' }}>
                   <Skeleton height={20} style={{ borderRadius: '4px' }} />
                 </div>
 
-                {/* Movie Category */}
+                {}
                 <div style={{ marginBottom: '12px' }}>
                   <Skeleton height={16} width="60%" style={{ borderRadius: '4px' }} />
                 </div>
 
-                {/* Rating and Popularity */}
+                {}
                 <div style={{
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -111,7 +111,7 @@ const TrendingSkeleton = () => {
                   <Skeleton height={16} width="30%" style={{ borderRadius: '4px' }} />
                 </div>
 
-                {/* Action Buttons */}
+                {}
                 <div style={{
                   display: 'flex',
                   gap: '8px',
@@ -125,20 +125,20 @@ const TrendingSkeleton = () => {
             ))}
           </motion.div>
 
-          {/* Load More Button */}
+          {}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 1.0 }}
-            style={{ 
-              textAlign: 'center', 
-              marginTop: '48px' 
+            style={{
+              textAlign: 'center',
+              marginTop: '48px'
             }}
           >
-            <Skeleton 
-              height={48} 
-              width={150} 
-              style={{ borderRadius: '8px' }} 
+            <Skeleton
+              height={48}
+              width={150}
+              style={{ borderRadius: '8px' }}
             />
           </motion.div>
         </div>

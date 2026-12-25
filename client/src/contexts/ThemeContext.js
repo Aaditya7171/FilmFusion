@@ -18,7 +18,7 @@ export const useTheme = () => {
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    // Get theme from cookies first, then localStorage, or default to 'dark'
+
     const cookieTheme = getThemePreference();
     const localTheme = localStorage.getItem('filmfusion-theme');
     return cookieTheme || localTheme || 'dark';
@@ -26,12 +26,12 @@ export const ThemeProvider = ({ children }) => {
   const [cookiesEnabled, setCookiesEnabled] = useState(true);
 
   useEffect(() => {
-    // Check if cookies are enabled
+
     setCookiesEnabled(areCookiesEnabled());
   }, []);
 
   useEffect(() => {
-    // Apply theme to document
+
     const root = document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');
@@ -39,10 +39,9 @@ export const ThemeProvider = ({ children }) => {
       root.classList.remove('dark');
     }
 
-    // Save to both cookies and localStorage
     if (cookiesEnabled) {
       setThemePreference(theme);
-      // Also sync with server
+
       preferencesAPI.setTheme(theme).catch(error => {
         console.warn('Failed to sync theme with server:', error);
       });

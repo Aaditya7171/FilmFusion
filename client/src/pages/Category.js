@@ -14,7 +14,6 @@ const Category = () => {
   const [hasMore, setHasMore] = useState(true);
   const [error, setError] = useState('');
 
-  // Category information
   const categories = {
     bollywood: { name: 'Bollywood', emoji: '🇮🇳', color: '#FF6B35' },
     hollywood: { name: 'Hollywood', emoji: '🇺🇸', color: '#FFD700' },
@@ -45,7 +44,6 @@ const Category = () => {
         setContent(newContent);
       }
 
-      // Check if there's more content to load from server response
       setHasMore(response.data.has_more || false);
 
     } catch (error) {
@@ -78,9 +76,9 @@ const Category = () => {
 
   if (error) {
     return (
-      <div style={{ 
-        maxWidth: '1280px', 
-        margin: '0 auto', 
+      <div style={{
+        maxWidth: '1280px',
+        margin: '0 auto',
         padding: '48px 16px',
         textAlign: 'center'
       }}>
@@ -109,12 +107,12 @@ const Category = () => {
   }
 
   return (
-    <div style={{ 
+    <div style={{
       background: `linear-gradient(135deg, ${categoryInfo.color}15 0%, var(--bg-primary) 100%)`,
       minHeight: '100vh'
     }}>
-      {/* Category Header */}
-      <div style={{ 
+      {}
+      <div style={{
         background: `linear-gradient(135deg, ${categoryInfo.color}40 0%, ${categoryInfo.color}20 100%)`,
         padding: '48px 16px 32px'
       }}>
@@ -124,24 +122,24 @@ const Category = () => {
             animate={{ opacity: 1, y: 0 }}
             style={{ textAlign: 'center' }}
           >
-            <div style={{ 
-              fontSize: '4rem', 
+            <div style={{
+              fontSize: '4rem',
               marginBottom: '16px',
               filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.2))'
             }}>
               {categoryInfo.emoji}
             </div>
-            <h1 style={{ 
-              fontSize: '2.5rem', 
-              fontWeight: 'bold', 
+            <h1 style={{
+              fontSize: '2.5rem',
+              fontWeight: 'bold',
               color: 'var(--text-primary)',
               marginBottom: '8px',
               textShadow: '0 2px 4px rgba(0,0,0,0.1)'
             }}>
               {categoryInfo.name}
             </h1>
-            <p style={{ 
-              fontSize: '1.1rem', 
+            <p style={{
+              fontSize: '1.1rem',
               color: 'var(--text-secondary)',
               maxWidth: '600px',
               margin: '0 auto'
@@ -149,8 +147,8 @@ const Category = () => {
               Discover amazing {categoryInfo.name.toLowerCase()} content
             </p>
             {content.length > 0 && (
-              <p style={{ 
-                fontSize: '0.9rem', 
+              <p style={{
+                fontSize: '0.9rem',
                 color: 'var(--text-secondary)',
                 marginTop: '16px',
                 opacity: 0.8
@@ -162,7 +160,7 @@ const Category = () => {
         </div>
       </div>
 
-      {/* Content Grid */}
+      {}
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '48px 16px' }}>
         {content.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '48px 0' }}>

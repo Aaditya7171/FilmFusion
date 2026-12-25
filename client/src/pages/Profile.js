@@ -24,31 +24,27 @@ const Profile = () => {
   const fetchUserData = async () => {
     try {
       setLoading(true);
-      
-      // Fetch user ratings
+
       const ratingsResponse = await userAPI.getRatings(1);
       const ratings = ratingsResponse.data.ratings || [];
-      
-      // Fetch watchlist
+
       const watchlistResponse = await userAPI.getWatchlist(1);
       const watchlist = watchlistResponse.data.movies || [];
-      
-      // Calculate stats
+
       const totalRatings = ratings.length;
-      const averageRating = totalRatings > 0 
+      const averageRating = totalRatings > 0
         ? (ratings.reduce((sum, rating) => sum + rating.rating, 0) / totalRatings).toFixed(1)
         : 0;
-      
-      // Set stats
+
       setUserStats({
         totalRatings,
         averageRating,
         watchlistCount: watchlist.length,
-        favoriteGenres: ['Action', 'Drama', 'Comedy'] // Placeholder
+        favoriteGenres: ['Action', 'Drama', 'Comedy']
       });
-      
+
       setRatedMovies(ratings);
-      
+
     } catch (error) {
       console.error('Error fetching user data:', error);
       setError('Failed to load profile data');
@@ -116,7 +112,7 @@ const Profile = () => {
       padding: '32px 16px'
     }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-        {/* Profile Header */}
+        {}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -151,7 +147,7 @@ const Profile = () => {
           </p>
         </motion.div>
 
-        {/* Stats Grid */}
+        {}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -163,7 +159,7 @@ const Profile = () => {
             marginBottom: '48px'
           }}
         >
-          {/* Total Ratings */}
+          {}
           <div style={{
             backgroundColor: 'var(--bg-secondary)',
             borderRadius: '12px',
@@ -177,7 +173,7 @@ const Profile = () => {
             <div style={{ fontSize: '16px', color: 'var(--text-secondary)' }}>Movies Rated</div>
           </div>
 
-          {/* Average Rating */}
+          {}
           <div style={{
             backgroundColor: 'var(--bg-secondary)',
             borderRadius: '12px',
@@ -191,7 +187,7 @@ const Profile = () => {
             <div style={{ fontSize: '16px', color: 'var(--text-secondary)' }}>Average Rating</div>
           </div>
 
-          {/* Watchlist Count */}
+          {}
           <div style={{
             backgroundColor: 'var(--bg-secondary)',
             borderRadius: '12px',
@@ -205,7 +201,7 @@ const Profile = () => {
             <div style={{ fontSize: '16px', color: 'var(--text-secondary)' }}>Watchlist Items</div>
           </div>
 
-          {/* Activity Score */}
+          {}
           <div style={{
             backgroundColor: 'var(--bg-secondary)',
             borderRadius: '12px',
@@ -220,7 +216,7 @@ const Profile = () => {
           </div>
         </motion.div>
 
-        {/* Rated Movies Section */}
+        {}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -256,7 +252,7 @@ const Profile = () => {
                   }}
                 >
                   <img
-                    src={rating.poster_path 
+                    src={rating.poster_path
                       ? `https://image.tmdb.org/t/p/w300${rating.poster_path}`
                       : '/placeholder-poster.jpg'
                     }

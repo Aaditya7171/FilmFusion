@@ -27,7 +27,6 @@ const SimpleHeader = () => {
     setIsMobileMenuOpen(false);
   };
 
-  // Close mobile menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (isMobileMenuOpen && !event.target.closest('.mobile-menu') && !event.target.closest('.hamburger-button')) {
@@ -41,7 +40,6 @@ const SimpleHeader = () => {
     };
   }, [isMobileMenuOpen]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -75,7 +73,7 @@ const SimpleHeader = () => {
           alignItems: 'center',
           height: '72px'
         }}>
-          {/* Logo - Always visible */}
+          {}
           <Link to="/" style={{
             display: 'flex',
             alignItems: 'center',
@@ -103,7 +101,7 @@ const SimpleHeader = () => {
             FilmFusion
           </Link>
 
-          {/* Desktop Navigation - Hidden on mobile */}
+          {}
           <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
             <Link to="/" style={{
               color: theme === 'dark' ? '#f9fafb' : '#374151',
@@ -135,21 +133,21 @@ const SimpleHeader = () => {
             )}
           </nav>
 
-          {/* Right side controls */}
+          {}
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            {/* Mobile Controls - Only visible on small screens */}
+            {}
             <div className="mobile-controls" style={{
               display: 'none',
               alignItems: 'center',
               gap: '12px'
             }}>
-              {/* Mobile Search Button */}
+              {}
               <SearchBar
                 isExpanded={isSearchExpanded}
                 onToggle={() => setIsSearchExpanded(!isSearchExpanded)}
               />
 
-              {/* Hamburger Menu Button */}
+              {}
               <button
                 className="hamburger-button"
                 onClick={toggleMobileMenu}
@@ -199,15 +197,15 @@ const SimpleHeader = () => {
               </button>
             </div>
 
-            {/* Desktop Controls - Hidden on mobile */}
+            {}
             <div className="desktop-controls" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              {/* Search Bar */}
+              {}
               <SearchBar
                 isExpanded={isSearchExpanded}
                 onToggle={() => setIsSearchExpanded(!isSearchExpanded)}
               />
 
-              {/* Theme Toggle */}
+              {}
               <button
                 onClick={toggleTheme}
                 style={{
@@ -236,7 +234,7 @@ const SimpleHeader = () => {
                 {theme === 'dark' ? '☀️' : '🌙'}
               </button>
 
-              {/* User Menu */}
+              {}
               {isAuthenticated ? (
                 <div style={{ position: 'relative' }}>
                   <button
@@ -272,7 +270,7 @@ const SimpleHeader = () => {
                     <span style={{ color: theme === 'dark' ? '#f9fafb' : '#374151' }}>{user?.name}</span>
                   </button>
 
-                {/* Dropdown Menu */}
+                {}
                 {isMenuOpen && (
                   <div style={{
                     position: 'absolute',
@@ -330,7 +328,7 @@ const SimpleHeader = () => {
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {}
       {isMobileMenuOpen && (
         <div
           className="mobile-menu-overlay"
@@ -348,7 +346,7 @@ const SimpleHeader = () => {
         />
       )}
 
-      {/* Mobile Menu */}
+      {}
       <div
         className="mobile-menu"
         style={{
@@ -365,7 +363,7 @@ const SimpleHeader = () => {
           overflowY: 'auto'
         }}
       >
-        {/* Mobile Menu Header */}
+        {}
         <div style={{
           padding: '20px',
           borderBottom: '1px solid var(--border-primary)',
@@ -413,7 +411,7 @@ const SimpleHeader = () => {
           </button>
         </div>
 
-        {/* Mobile Menu Navigation */}
+        {}
         <nav style={{ padding: '20px 0' }}>
           <Link
             to="/"
@@ -592,9 +590,9 @@ const SimpleHeader = () => {
           )}
         </nav>
 
-        {/* Mobile Menu Footer */}
+        {}
         <div style={{ padding: '20px', borderTop: '1px solid var(--border-primary)' }}>
-          {/* Theme Toggle */}
+          {}
           <button
             onClick={() => {
               toggleTheme();
@@ -629,7 +627,7 @@ const SimpleHeader = () => {
             <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
 
-          {/* User Profile Section */}
+          {}
           {isAuthenticated ? (
             <div>
               <div style={{

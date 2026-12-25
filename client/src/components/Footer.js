@@ -34,14 +34,14 @@ const Footer = () => {
         maxWidth: '1280px',
         margin: '0 auto'
       }}>
-        {/* Main Footer Content */}
+        {}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
           gap: '48px',
           marginBottom: '32px'
         }}>
-          {/* Brand Section */}
+          {}
           <div>
             <Link to="/" style={{
               display: 'flex',
@@ -70,11 +70,11 @@ const Footer = () => {
               lineHeight: '1.6',
               marginBottom: '24px'
             }}>
-              Discover, rate, and organize your favorite movies with personalized recommendations 
+              Discover, rate, and organize your favorite movies with personalized recommendations
               powered by advanced algorithms and community insights.
             </p>
-            
-            {/* Made with Love Section */}
+
+            {}
             <motion.div
               style={{
                 padding: '16px',
@@ -131,7 +131,7 @@ const Footer = () => {
             </motion.div>
           </div>
 
-          {/* Quick Links */}
+          {}
           <div>
             <h3 style={{
               color: 'var(--text-primary)',
@@ -170,7 +170,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* About Section */}
+          {}
           <div>
             <h3 style={{
               color: 'var(--text-primary)',
@@ -217,7 +217,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {}
         <div style={{
           borderTop: '1px solid var(--border-primary)',
           paddingTop: '24px',
@@ -233,7 +233,7 @@ const Footer = () => {
           }}>
             © {currentYear} FilmFusion. All rights reserved. Built with passion for movie lovers.
           </p>
-          
+
           <div style={{
             display: 'flex',
             alignItems: 'center',

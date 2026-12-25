@@ -39,10 +39,9 @@ const StarRating = ({
 
   const handleClick = (index) => {
     if (!readonly && onRate) {
-      // Add animation for clicked star
+
       setAnimatingStars(prev => new Set([...prev, index]));
 
-      // Show success popup
       setShowRatingPopup(true);
       setTimeout(() => setShowRatingPopup(false), 2000);
 
@@ -67,7 +66,7 @@ const StarRating = ({
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', position: 'relative' }}>
-      {/* Rate Button - Just Star Icon */}
+      {}
       {showRateButton && !isRatingMode && !readonly && (
         <motion.button
           onClick={handleRateButtonClick}
@@ -96,7 +95,7 @@ const StarRating = ({
         </motion.button>
       )}
 
-      {/* Current Rating Display */}
+      {}
       {showRateButton && !isRatingMode && !readonly && rating > 0 && (
         <span style={{
           fontSize: '14px',
@@ -107,7 +106,7 @@ const StarRating = ({
         </span>
       )}
 
-      {/* Stars Container */}
+      {}
       {(!showRateButton || isRatingMode || readonly || rating > 0) && (
         <div style={{ display: 'flex', gap: '4px' }}>
           {[1, 2, 3, 4, 5].map((index) => {
@@ -213,7 +212,7 @@ const StarRating = ({
         </motion.span>
       )}
 
-      {/* Success Popup */}
+      {}
       <AnimatePresence>
         {showRatingPopup && (
           <motion.div

@@ -1,17 +1,15 @@
  const cacheService = require('../services/cache');
 
-// Generic cache middleware
 const cacheMiddleware = (keyGenerator, ttl) => {
   return async (req, res, next) => {
     try {
-      // Generate cache key based on request
-      const cacheKey = typeof keyGenerator === 'function' 
-        ? keyGenerator(req) 
+
+      const cacheKey = typeof keyGenerator === 'function'
+        ? keyGenerator(req)
         : keyGenerator;
 
-      // Try to get from cache
       const cachedData = await cacheService.get(cacheKey);
-      
+
       if (cachedData) {
         console.log(`🎯 Cache HIT: ${cacheKey}`);
         return res.json(cachedData);
@@ -19,18 +17,16 @@ const cacheMiddleware = (keyGenerator, ttl) => {
 
       console.log(`📥 Cache MISS: ${cacheKey}`);
 
-      // Store original res.json to intercept response
       const originalJson = res.json;
-      
+
       res.json = function(data) {
-        // Cache the response data
+
         if (res.statusCode === 200 && data) {
           cacheService.set(cacheKey, data, ttl).catch(err => {
             console.log('Cache set error:', err.message);
           });
         }
-        
-        // Call original res.json
+
         return originalJson.call(this, data);
       };
 
@@ -42,7 +38,6 @@ const cacheMiddleware = (keyGenerator, ttl) => {
   };
 };
 
-// Specific cache middleware for different endpoints
 const trendingCache = cacheMiddleware(
   (req) => cacheService.constructor.keys.trending(req.query.category || 'all', req.query.page || 1),
   cacheService.constructor.ttl.trending
@@ -78,7 +73,6 @@ const similarCache = cacheMiddleware(
   cacheService.constructor.ttl.similar
 );
 
-// User-specific cache middleware (requires authentication)
 const userRecommendationsCache = cacheMiddleware(
   (req) => cacheService.constructor.keys.userRecommendations(req.user.id, req.query.page || 1),
   cacheService.constructor.ttl.userRecommendations
@@ -99,7 +93,6 @@ const userStatsCache = cacheMiddleware(
   cacheService.constructor.ttl.userStats
 );
 
-// Cache invalidation helpers
 const invalidateUserCache = async (userId) => {
   try {
     const patterns = [

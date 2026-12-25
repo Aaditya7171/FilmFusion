@@ -96,7 +96,7 @@ const Search = () => {
   return (
     <div style={{ minHeight: '100vh', padding: '32px 16px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-        {/* Search Header */}
+        {}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -124,7 +124,7 @@ const Search = () => {
           </p>
         </motion.div>
 
-        {/* Error Message */}
+        {}
         {error && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -142,7 +142,7 @@ const Search = () => {
           </motion.div>
         )}
 
-        {/* Loading State */}
+        {}
         {loading && page === 1 && (
           <div style={{
             display: 'grid',
@@ -164,7 +164,7 @@ const Search = () => {
           </div>
         )}
 
-        {/* Search Results */}
+        {}
         {content.length > 0 && (
           <>
             <motion.div
@@ -193,7 +193,7 @@ const Search = () => {
               ))}
             </motion.div>
 
-            {/* Load More Button */}
+            {}
             {page < totalPages && (
               <div style={{ textAlign: 'center' }}>
                 <motion.button
@@ -224,7 +224,7 @@ const Search = () => {
           </>
         )}
 
-        {/* No Results */}
+        {}
         {!loading && content.length === 0 && query && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}

@@ -33,7 +33,6 @@ const Register = () => {
     setLoading(true);
     setError('');
 
-    // Validation
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match');
       setLoading(false);
@@ -193,11 +192,11 @@ const Register = () => {
             </AnimatePresence>
 
             <div style={{ marginBottom: '16px' }}>
-              <label htmlFor="name" style={{ 
-                display: 'block', 
-                fontSize: '14px', 
-                fontWeight: '500', 
-                marginBottom: '4px' 
+              <label htmlFor="name" style={{
+                display: 'block',
+                fontSize: '14px',
+                fontWeight: '500',
+                marginBottom: '4px'
               }}>
                 Full Name
               </label>
@@ -215,11 +214,11 @@ const Register = () => {
             </div>
 
             <div style={{ marginBottom: '16px' }}>
-              <label htmlFor="email" style={{ 
-                display: 'block', 
-                fontSize: '14px', 
-                fontWeight: '500', 
-                marginBottom: '4px' 
+              <label htmlFor="email" style={{
+                display: 'block',
+                fontSize: '14px',
+                fontWeight: '500',
+                marginBottom: '4px'
               }}>
                 Email address
               </label>
@@ -237,11 +236,11 @@ const Register = () => {
             </div>
 
             <div style={{ marginBottom: '16px' }}>
-              <label htmlFor="password" style={{ 
-                display: 'block', 
-                fontSize: '14px', 
-                fontWeight: '500', 
-                marginBottom: '4px' 
+              <label htmlFor="password" style={{
+                display: 'block',
+                fontSize: '14px',
+                fontWeight: '500',
+                marginBottom: '4px'
               }}>
                 Password
               </label>
@@ -259,11 +258,11 @@ const Register = () => {
             </div>
 
             <div style={{ marginBottom: '24px' }}>
-              <label htmlFor="confirmPassword" style={{ 
-                display: 'block', 
-                fontSize: '14px', 
-                fontWeight: '500', 
-                marginBottom: '4px' 
+              <label htmlFor="confirmPassword" style={{
+                display: 'block',
+                fontSize: '14px',
+                fontWeight: '500',
+                marginBottom: '4px'
               }}>
                 Confirm Password
               </label>

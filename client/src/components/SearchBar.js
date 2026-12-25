@@ -65,7 +65,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
   };
 
   const handleBlur = () => {
-    // Delay hiding suggestions to allow clicking on them
+
     setTimeout(() => {
       setShowSuggestions(false);
     }, 200);
@@ -73,7 +73,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
 
   return (
     <div style={{ position: 'relative' }}>
-      {/* Search Button */}
+      {}
       {!isExpanded && (
         <motion.button
           onClick={onToggle}
@@ -98,7 +98,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
         </motion.button>
       )}
 
-      {/* Expanded Search Form */}
+      {}
       <AnimatePresence>
         {isExpanded && (
           <motion.div
@@ -140,7 +140,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
                     padding: '8px 12px'
                   }}
                 />
-                
+
                 <motion.button
                   type="submit"
                   style={{
@@ -157,7 +157,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
                 >
                   🔍
                 </motion.button>
-                
+
                 <motion.button
                   type="button"
                   onClick={onToggle}
@@ -176,7 +176,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
                 </motion.button>
               </div>
 
-              {/* Search Suggestions */}
+              {}
               <AnimatePresence>
                 {showSuggestions && suggestions.length > 0 && (
                   <motion.div
@@ -214,7 +214,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
                         }}
                       >
                         <img
-                          src={movie.poster_path 
+                          src={movie.poster_path
                             ? `https://image.tmdb.org/t/p/w92${movie.poster_path}`
                             : '/placeholder-movie.jpg'
                           }
@@ -249,7 +249,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
                         </div>
                       </motion.div>
                     ))}
-                    
+
                     {query.trim() && (
                       <motion.div
                         onClick={() => {
@@ -278,7 +278,7 @@ const SearchBar = ({ isExpanded, onToggle }) => {
                 )}
               </AnimatePresence>
 
-              {/* Loading indicator */}
+              {}
               {loading && (
                 <div style={{
                   position: 'absolute',

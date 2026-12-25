@@ -4,7 +4,7 @@ const { getTokenFromRequest } = require('../utils/cookies');
 
 const authenticateToken = async (req, res, next) => {
   try {
-    // Get token from cookies or headers
+
     const token = getTokenFromRequest(req);
 
     if (!token) {
@@ -12,8 +12,7 @@ const authenticateToken = async (req, res, next) => {
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    
-    // Verify user still exists
+
     const result = await query(
       'SELECT id, email, name, avatar_url FROM users WHERE id = $1',
       [decoded.userId]
@@ -32,16 +31,15 @@ const authenticateToken = async (req, res, next) => {
     if (error.name === 'TokenExpiredError') {
       return res.status(403).json({ error: 'Token expired' });
     }
-    
+
     console.error('Auth middleware error:', error);
     res.status(500).json({ error: 'Authentication failed' });
   }
 };
 
-// Optional authentication - doesn't fail if no token
 const optionalAuth = async (req, res, next) => {
   try {
-    // Get token from cookies or headers
+
     const token = getTokenFromRequest(req);
 
     if (token) {
@@ -55,10 +53,10 @@ const optionalAuth = async (req, res, next) => {
         req.user = result.rows[0];
       }
     }
-    
+
     next();
   } catch (error) {
-    // Continue without authentication
+
     next();
   }
 };

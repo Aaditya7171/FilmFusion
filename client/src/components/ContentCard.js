@@ -8,13 +8,11 @@ const ContentCard = ({ content, showRating = true, showWatchlist = true, onWatch
   const { isAuthenticated } = useAuth();
   const [userRating, setUserRating] = useState(null);
 
-  // Determine content properties
   const contentId = content.id;
   const contentType = content.content_type || 'movie';
   const category = content.category || 'hollywood';
   const title = content.title || content.name;
 
-  // Category display names and colors
   const categoryConfig = {
     bollywood: { name: 'Bollywood', color: '#FF6B35', emoji: '🇮🇳' },
     hollywood: { name: 'Hollywood', color: '#FFD700', emoji: '🇺🇸' },
@@ -63,7 +61,7 @@ const ContentCard = ({ content, showRating = true, showWatchlist = true, onWatch
         flexDirection: 'column'
       }}
     >
-      {/* Poster Image - Reduced height */}
+      {}
       <div className="relative overflow-hidden" style={{ height: '240px' }}>
         <Link to={getContentUrl()}>
           <img
@@ -84,10 +82,10 @@ const ContentCard = ({ content, showRating = true, showWatchlist = true, onWatch
         </Link>
       </div>
 
-      {/* Content Info - Simplified */}
+      {}
       <div className="p-3" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <div>
-          {/* Movie Title */}
+          {}
           <Link to={getContentUrl()}>
             <h3
               className="font-semibold mb-2 line-clamp-2 hover:text-primary-600 transition-colors"
@@ -106,7 +104,7 @@ const ContentCard = ({ content, showRating = true, showWatchlist = true, onWatch
             </h3>
           </Link>
 
-          {/* Category Tag */}
+          {}
           <div
             className="inline-block px-2 py-1 rounded-full text-xs font-semibold text-white"
             style={{
@@ -118,9 +116,9 @@ const ContentCard = ({ content, showRating = true, showWatchlist = true, onWatch
           </div>
         </div>
 
-        {/* Rate Button and Ratings */}
+        {}
         <div className="mt-2" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-          {/* Rate Button */}
+          {}
           {isAuthenticated && showRating && (
             <Link to={getContentUrl()}>
               <motion.button
@@ -150,9 +148,9 @@ const ContentCard = ({ content, showRating = true, showWatchlist = true, onWatch
             </Link>
           )}
 
-          {/* Ratings Display */}
+          {}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px' }}>
-            {/* TMDB Rating */}
+            {}
             {content.vote_average > 0 && (
               <span style={{
                 color: 'var(--text-secondary)',
@@ -165,7 +163,7 @@ const ContentCard = ({ content, showRating = true, showWatchlist = true, onWatch
               </span>
             )}
 
-            {/* User Rating */}
+            {}
             {userRating > 0 && (
               <span style={{
                 color: 'var(--accent-primary)',

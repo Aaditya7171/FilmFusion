@@ -32,7 +32,7 @@ const Header = () => {
         alignItems: 'center',
         height: '64px'
       }}>
-        {/* Logo */}
+        {}
         <Link to="/" style={{
           display: 'flex',
           alignItems: 'center',
@@ -44,7 +44,7 @@ const Header = () => {
           🎬 FilmFusion
         </Link>
 
-        {/* Navigation */}
+        {}
         <nav style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
           <Link to="/" style={{
             color: theme === 'dark' ? '#f9fafb' : '#374151',
@@ -70,9 +70,9 @@ const Header = () => {
           )}
         </nav>
 
-        {/* Right side buttons */}
+        {}
         <div className="flex items-center space-x-4">
-          {/* Theme Toggle */}
+          {}
           <motion.button
             onClick={toggleTheme}
             className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
@@ -90,7 +90,7 @@ const Header = () => {
             )}
           </motion.button>
 
-          {/* User Menu */}
+          {}
           {isAuthenticated ? (
             <div className="relative">
               <motion.button
@@ -108,7 +108,7 @@ const Header = () => {
                 <span className="hidden md:block text-gray-700 dark:text-gray-300">{user?.name}</span>
               </motion.button>
 
-              {/* Dropdown Menu */}
+              {}
               {isMenuOpen && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
@@ -149,7 +149,7 @@ const Header = () => {
             </div>
           )}
 
-          {/* Mobile Menu Button */}
+          {}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
@@ -161,7 +161,7 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Search */}
+      {}
       <div className="md:hidden pb-4">
         <form onSubmit={handleSearch}>
           <div className="relative">

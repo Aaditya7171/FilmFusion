@@ -10,10 +10,8 @@ const MovieDetails = () => {
   const { id: rawId } = useParams();
   const { isAuthenticated } = useAuth();
 
-  // Extract numeric ID from URL (remove slug if present)
   const id = rawId.split('-')[0];
 
-  // Determine content type from URL path
   const currentPath = window.location.pathname;
   const contentType = currentPath.includes('/tv/') ? 'tv' : 'movie';
 
@@ -33,19 +31,18 @@ const MovieDetails = () => {
         fetchUserData();
       }
     }
-  }, [id, isAuthenticated]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [id, isAuthenticated]);
 
   const fetchMovieDetails = async () => {
     try {
       setLoading(true);
       setError('');
 
-      // Use the detected content type from URL
       let response;
       try {
         response = await contentAPI.getDetails(contentType, id);
       } catch (contentError) {
-        // Fallback to legacy movies API if content API fails
+
         if (contentType === 'movie') {
           response = await moviesAPI.getDetails(id);
         } else {
@@ -78,13 +75,13 @@ const MovieDetails = () => {
 
   const fetchSimilarMovies = async () => {
     try {
-      // Try to get similar content, with fallback handling
+
       let response;
       try {
         response = await recommendationsAPI.getSimilar(id);
         setSimilarMovies(response.data.recommendations.slice(0, 6));
       } catch (error) {
-        // If similar movies API fails, try to get popular content as fallback
+
         console.warn('Similar movies API failed, using popular content as fallback');
         try {
           const fallbackResponse = await contentAPI.getPopular(1);
@@ -105,7 +102,7 @@ const MovieDetails = () => {
 
     setActionLoading(true);
     try {
-      // Determine category based on movie data
+
       const category = movie?.original_language === 'hi' ? 'bollywood' :
                       movie?.original_language === 'ko' ? 'k_drama' :
                       movie?.original_language === 'ja' ? 'anime' :
@@ -126,7 +123,7 @@ const MovieDetails = () => {
 
     setActionLoading(true);
     try {
-      // Determine category based on content data
+
       const category = movie?.original_language === 'hi' ? 'bollywood' :
                       movie?.original_language === 'ko' ? 'k_drama' :
                       movie?.original_language === 'ja' ? 'anime' :
@@ -185,7 +182,7 @@ const MovieDetails = () => {
 
   return (
     <div style={{ minHeight: '100vh' }}>
-      {/* Hero Section with Backdrop */}
+      {}
       <div style={{
         position: 'relative',
         height: '60vh',
@@ -209,7 +206,7 @@ const MovieDetails = () => {
         }}>
           <div style={{ maxWidth: '1280px', margin: '0 auto', width: '100%' }}>
             <div style={{ display: 'flex', gap: '32px', alignItems: 'end', flexWrap: 'wrap' }}>
-              {/* Poster */}
+              {}
               <img
                 src={posterUrl}
                 alt={movie.title}
@@ -222,7 +219,7 @@ const MovieDetails = () => {
                 }}
               />
 
-              {/* Movie Info */}
+              {}
               <div style={{ flex: 1, color: 'white' }}>
                 <h1 style={{ fontSize: '48px', fontWeight: 'bold', marginBottom: '8px' }}>
                   {movie.title}
@@ -256,7 +253,7 @@ const MovieDetails = () => {
                   </p>
                 )}
 
-                {/* Action Buttons */}
+                {}
                 {isAuthenticated && (
                   <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
                     <button
@@ -296,10 +293,10 @@ const MovieDetails = () => {
         </div>
       </div>
 
-      {/* Content Section */}
+      {}
       <div style={{ padding: '48px 16px' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          {/* Movie Details */}
+          {}
           <div style={{ marginBottom: '48px' }}>
             <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '24px' }}>
               Movie Details
@@ -347,7 +344,7 @@ const MovieDetails = () => {
             </div>
           </div>
 
-          {/* Similar Movies */}
+          {}
           {similarMovies.length > 0 && (
             <div>
               <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '24px' }}>
@@ -369,7 +366,5 @@ const MovieDetails = () => {
     </div>
   );
 };
-
-
 
 export default MovieDetails;

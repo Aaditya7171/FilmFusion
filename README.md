@@ -5,14 +5,14 @@ A modern movie and TV series discovery platform built with React and Node.js. Di
 
 ## Features
 
-- 🎭 **Multi-Category Content**: Movies, TV shows, Bollywood, Hollywood, K-dramas, Web series, Anime, and South Indian content
-- ⭐ **Rating System**: Rate and review your favorite content
-- 📝 **Watchlist**: Save movies and shows to watch later
-- 🔍 **Advanced Search**: Find content across all categories
-- 🎨 **Theme Support**: Light and dark themes with custom color schemes
-- 📱 **Responsive Design**: Optimized for desktop and mobile devices
-- 🔐 **Authentication**: Secure login with Google OAuth integration
-- 🚀 **Performance**: Redis caching and skeleton loading states
+- **Multi-Category Content**: Movies, TV shows, Bollywood, Hollywood, K-dramas, Web series, Anime, and South Indian content
+- **Rating System**: Rate and review your favorite content
+- **Watchlist**: Save movies and shows to watch later
+- **Advanced Search**: Find content across all categories
+- **Theme Support**: Light and dark themes with custom color schemes
+- **Responsive Design**: Optimized for desktop and mobile devices
+- **Authentication**: Secure login with Google OAuth integration
+- **Performance**: Redis caching and skeleton loading states
 
 ## Tech Stack
 

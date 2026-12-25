@@ -57,16 +57,16 @@ const NewHome = () => {
       color: 'var(--text-primary)',
       transition: 'all 0.3s ease'
     }}>
-      {/* Hero Section */}
+      {}
       <section style={{
         background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
         color: 'white',
-        padding: '68px 0', // Reduced by 15% (80px -> 68px)
+        padding: '68px 0',
         textAlign: 'center',
         position: 'relative',
         overflow: 'hidden'
       }}>
-        {/* Animated background elements */}
+        {}
         <div style={{
           position: 'absolute',
           top: 0,
@@ -151,7 +151,7 @@ const NewHome = () => {
         </div>
       </section>
 
-      {/* Category Sections */}
+      {}
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '48px 16px' }}>
         {categories.map((category, index) => {
           const content = categoryContent[category.key] || [];
@@ -263,7 +263,7 @@ const NewHome = () => {
         })}
       </div>
 
-      {/* Call to Action Section */}
+      {}
       {!isAuthenticated && (
         <section style={{
           background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',

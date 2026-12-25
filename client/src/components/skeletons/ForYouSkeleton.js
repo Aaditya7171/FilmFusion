@@ -12,32 +12,32 @@ const ForYouSkeleton = () => {
 
   return (
     <SkeletonTheme baseColor={skeletonBaseColor} highlightColor={skeletonHighlightColor}>
-      <div style={{ 
+      <div style={{
         minHeight: '100vh',
         backgroundColor: 'var(--bg-primary)',
         padding: '32px 16px'
       }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          {/* Header */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             style={{ marginBottom: '32px' }}
           >
-            <Skeleton 
-              height={48} 
-              width={200} 
-              style={{ borderRadius: '8px', marginBottom: '12px' }} 
+            <Skeleton
+              height={48}
+              width={200}
+              style={{ borderRadius: '8px', marginBottom: '12px' }}
             />
-            <Skeleton 
-              height={20} 
-              width={600} 
-              style={{ borderRadius: '4px' }} 
+            <Skeleton
+              height={20}
+              width={600}
+              style={{ borderRadius: '4px' }}
             />
           </motion.div>
 
-          {/* User Stats Section */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -50,12 +50,12 @@ const ForYouSkeleton = () => {
               border: '1px solid var(--border-primary)'
             }}
           >
-            <Skeleton 
-              height={24} 
-              width={250} 
-              style={{ borderRadius: '6px', marginBottom: '16px' }} 
+            <Skeleton
+              height={24}
+              width={250}
+              style={{ borderRadius: '6px', marginBottom: '16px' }}
             />
-            
+
             <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
@@ -63,22 +63,22 @@ const ForYouSkeleton = () => {
             }}>
               {Array.from({ length: 4 }).map((_, index) => (
                 <div key={index} style={{ textAlign: 'center' }}>
-                  <Skeleton 
-                    height={32} 
-                    width={60} 
-                    style={{ borderRadius: '6px', marginBottom: '8px' }} 
+                  <Skeleton
+                    height={32}
+                    width={60}
+                    style={{ borderRadius: '6px', marginBottom: '8px' }}
                   />
-                  <Skeleton 
-                    height={16} 
-                    width="80%" 
-                    style={{ borderRadius: '4px', margin: '0 auto' }} 
+                  <Skeleton
+                    height={16}
+                    width="80%"
+                    style={{ borderRadius: '4px', margin: '0 auto' }}
                   />
                 </div>
               ))}
             </div>
           </motion.div>
 
-          {/* Recommendation Algorithm Info */}
+          {}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,20 +92,20 @@ const ForYouSkeleton = () => {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <Skeleton 
-                height={24} 
-                width={24} 
-                style={{ borderRadius: '50%' }} 
+              <Skeleton
+                height={24}
+                width={24}
+                style={{ borderRadius: '50%' }}
               />
-              <Skeleton 
-                height={18} 
-                width={300} 
-                style={{ borderRadius: '4px' }} 
+              <Skeleton
+                height={18}
+                width={300}
+                style={{ borderRadius: '4px' }}
               />
             </div>
           </motion.div>
 
-          {/* Recommendations Grid */}
+          {}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -130,36 +130,36 @@ const ForYouSkeleton = () => {
                   transition: 'all 0.3s ease'
                 }}
               >
-                {/* Movie Poster */}
+                {}
                 <div style={{ marginBottom: '12px' }}>
-                  <Skeleton 
-                    height={280} 
-                    style={{ 
+                  <Skeleton
+                    height={280}
+                    style={{
                       borderRadius: '8px',
                       display: 'block'
-                    }} 
+                    }}
                   />
                 </div>
 
-                {/* Movie Title */}
+                {}
                 <div style={{ marginBottom: '8px' }}>
                   <Skeleton height={20} style={{ borderRadius: '4px' }} />
                 </div>
 
-                {/* Movie Category */}
+                {}
                 <div style={{ marginBottom: '8px' }}>
                   <Skeleton height={16} width="60%" style={{ borderRadius: '4px' }} />
                 </div>
 
-                {/* Recommendation Score */}
+                {}
                 <div style={{ marginBottom: '12px' }}>
                   <Skeleton height={14} width="80%" style={{ borderRadius: '4px' }} />
                 </div>
 
-                {/* Rating and Match */}
-                <div style={{ 
-                  display: 'flex', 
-                  justifyContent: 'space-between', 
+                {}
+                <div style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
                   alignItems: 'center',
                   marginBottom: '12px'
                 }}>
@@ -167,9 +167,9 @@ const ForYouSkeleton = () => {
                   <Skeleton height={20} width={60} style={{ borderRadius: '10px' }} />
                 </div>
 
-                {/* Action Buttons */}
-                <div style={{ 
-                  display: 'flex', 
+                {}
+                <div style={{
+                  display: 'flex',
                   gap: '8px',
                   marginTop: '12px'
                 }}>
@@ -181,20 +181,20 @@ const ForYouSkeleton = () => {
             ))}
           </motion.div>
 
-          {/* Load More Button */}
+          {}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 1.0 }}
-            style={{ 
-              textAlign: 'center', 
-              marginTop: '48px' 
+            style={{
+              textAlign: 'center',
+              marginTop: '48px'
             }}
           >
-            <Skeleton 
-              height={48} 
-              width={180} 
-              style={{ borderRadius: '8px' }} 
+            <Skeleton
+              height={48}
+              width={180}
+              style={{ borderRadius: '8px' }}
             />
           </motion.div>
         </div>

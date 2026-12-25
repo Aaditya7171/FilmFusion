@@ -3,7 +3,6 @@ const { setThemeCookie, getThemeFromRequest } = require('../utils/cookies');
 
 const router = express.Router();
 
-// Get theme preference
 router.get('/theme', (req, res) => {
   try {
     const theme = getThemeFromRequest(req);
@@ -14,18 +13,16 @@ router.get('/theme', (req, res) => {
   }
 });
 
-// Set theme preference
 router.post('/theme', (req, res) => {
   try {
     const { theme } = req.body;
-    
+
     if (!theme || !['dark', 'light', 'purple'].includes(theme)) {
       return res.status(400).json({ error: 'Invalid theme. Must be dark, light, or purple' });
     }
-    
-    // Set theme cookie
+
     setThemeCookie(res, theme);
-    
+
     res.json({
       message: 'Theme preference updated',
       theme
