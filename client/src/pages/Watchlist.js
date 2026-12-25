@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { userAPI } from '../services/api';
 import EnhancedMovieCard from '../components/EnhancedMovieCard';
@@ -12,13 +12,7 @@ const Watchlist = () => {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      fetchWatchlist();
-    }
-  }, [isAuthenticated, page]);
-
-  const fetchWatchlist = async () => {
+  const fetchWatchlist = useCallback(async () => {
     try {
       setLoading(true);
       const response = await userAPI.getWatchlist(page);
@@ -36,7 +30,13 @@ const Watchlist = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [page]);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchWatchlist();
+    }
+  }, [isAuthenticated, fetchWatchlist]);
 
   const handleLoadMore = () => {
     if (hasMore && !loading) {

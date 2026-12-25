@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { moviesAPI, userAPI, recommendationsAPI, contentAPI } from '../services/api';
@@ -23,17 +23,7 @@ const MovieDetails = () => {
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (id) {
-      fetchMovieDetails();
-      fetchSimilarMovies();
-      if (isAuthenticated) {
-        fetchUserData();
-      }
-    }
-  }, [id, isAuthenticated]);
-
-  const fetchMovieDetails = async () => {
+  const fetchMovieDetails = useCallback(async () => {
     try {
       setLoading(true);
       setError('');
@@ -57,9 +47,9 @@ const MovieDetails = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [contentType, id]);
 
-  const fetchUserData = async () => {
+  const fetchUserData = useCallback(async () => {
     try {
       const [ratingResponse, watchlistResponse] = await Promise.all([
         userAPI.getContentRating(id, contentType),
@@ -71,9 +61,9 @@ const MovieDetails = () => {
     } catch (error) {
       console.error('Error fetching user data:', error);
     }
-  };
+  }, [id, contentType]);
 
-  const fetchSimilarMovies = async () => {
+  const fetchSimilarMovies = useCallback(async () => {
     try {
 
       let response;
@@ -95,7 +85,17 @@ const MovieDetails = () => {
       console.error('Error fetching similar movies:', error);
       setSimilarMovies([]);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    if (id) {
+      fetchMovieDetails();
+      fetchSimilarMovies();
+      if (isAuthenticated) {
+        fetchUserData();
+      }
+    }
+  }, [id, isAuthenticated, fetchMovieDetails, fetchSimilarMovies, fetchUserData]);
 
   const handleRate = async (rating) => {
     if (!isAuthenticated) return;

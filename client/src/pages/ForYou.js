@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { recommendationsAPI, userAPI } from '../services/api';
 import EnhancedMovieCard from '../components/EnhancedMovieCard';
@@ -17,14 +17,7 @@ const ForYou = () => {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      fetchRecommendations();
-      fetchUserStats();
-    }
-  }, [isAuthenticated, page]);
-
-  const fetchRecommendations = async () => {
+  const fetchRecommendations = useCallback(async () => {
     try {
       setLoading(true);
       const response = await recommendationsAPI.getPersonalized(page);
@@ -42,9 +35,9 @@ const ForYou = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [page]);
 
-  const fetchUserStats = async () => {
+  const fetchUserStats = useCallback(async () => {
     try {
       const [ratingsResponse, watchlistResponse] = await Promise.all([
         userAPI.getRatings(1),
@@ -64,7 +57,14 @@ const ForYou = () => {
     } catch (error) {
       console.error('Error fetching user stats:', error);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchRecommendations();
+      fetchUserStats();
+    }
+  }, [isAuthenticated, fetchRecommendations, fetchUserStats]);
 
   const handleLoadMore = () => {
     if (hasMore && !loading) {
