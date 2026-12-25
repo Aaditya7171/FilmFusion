@@ -82,7 +82,21 @@ const SimpleHome = () => {
           </p>
           {!isAuthenticated && (
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/register" className="btn-primary" style={{ backgroundColor: 'white', color: '#ec4899' }}>
+              <Link
+                to="/register"
+                style={{
+                  background: '#ffffff',
+                  color: '#be185d',
+                  fontWeight: '700',
+                  padding: '12px 28px',
+                  borderRadius: '12px',
+                  border: '2px solid #ffffff',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
                 Get Started
               </Link>
               <Link to="/discover" className="btn-secondary" style={{ borderColor: 'white', color: 'white' }}>

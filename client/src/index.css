@@ -853,11 +853,8 @@ html {
 .category-title {
   font-size: 24px;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 2px 4px var(--shadow-light);
+  color: var(--text-primary);
+  text-shadow: none;
 }
 
 .category-subtitle {

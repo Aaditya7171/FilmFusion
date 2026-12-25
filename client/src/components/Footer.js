@@ -1,18 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  const technologies = [
-    { name: 'React', icon: '⚛️' },
-    { name: 'Node.js', icon: '🟢' },
-    { name: 'PostgreSQL', icon: '🐘' },
-    { name: 'Express', icon: '🚀' },
-    { name: 'Framer Motion', icon: '🎭' },
-    { name: 'TMDB API', icon: '🎬' }
-  ];
 
   const quickLinks = [
     { name: 'Home', path: '/' },
@@ -28,39 +18,36 @@ const Footer = () => {
       backgroundColor: 'var(--bg-secondary)',
       borderTop: '1px solid var(--border-primary)',
       marginTop: '64px',
-      padding: '48px 16px 24px'
+      padding: '40px 16px 24px'
     }}>
       <div style={{
         maxWidth: '1280px',
         margin: '0 auto'
       }}>
-        {}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-          gap: '48px',
-          marginBottom: '32px'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: '32px',
+          marginBottom: '28px'
         }}>
-          {}
           <div>
             <Link to="/" style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '12px',
+              gap: '10px',
               textDecoration: 'none',
-              fontSize: '24px',
+              fontSize: '22px',
               fontWeight: 'bold',
-              color: 'var(--accent-primary)',
-              marginBottom: '16px'
+              color: 'var(--text-primary)',
+              marginBottom: '12px'
             }}>
               <img
                 src="/FilmFusion.png"
                 alt="FilmFusion Logo"
                 style={{
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '6px',
-                  filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))'
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '6px'
                 }}
               />
               FilmFusion
@@ -68,83 +55,26 @@ const Footer = () => {
             <p style={{
               color: 'var(--text-secondary)',
               lineHeight: '1.6',
-              marginBottom: '24px'
+              fontSize: '14px',
+              maxWidth: '320px'
             }}>
-              Discover, rate, and organize your favorite movies with personalized recommendations
-              powered by advanced algorithms and community insights.
+              Discover, rate, and organize your favorite movies with personalized recommendations.
             </p>
-
-            {}
-            <motion.div
-              style={{
-                padding: '16px',
-                backgroundColor: 'var(--bg-tertiary)',
-                borderRadius: '12px',
-                border: '1px solid var(--border-secondary)'
-              }}
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.2 }}
-            >
-              <p style={{
-                color: 'var(--text-primary)',
-                fontWeight: '600',
-                marginBottom: '12px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}>
-                <span style={{ fontSize: '18px' }}>❤️</span>
-                Made with Love using:
-              </p>
-              <div style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '8px'
-              }}>
-                {technologies.map((tech, index) => (
-                  <motion.span
-                    key={tech.name}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      padding: '4px 8px',
-                      backgroundColor: 'var(--bg-primary)',
-                      borderRadius: '6px',
-                      fontSize: '12px',
-                      fontWeight: '500',
-                      color: 'var(--text-secondary)',
-                      border: '1px solid var(--border-primary)'
-                    }}
-                    whileHover={{
-                      backgroundColor: 'var(--accent-primary)',
-                      color: 'white',
-                      scale: 1.05
-                    }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span>{tech.icon}</span>
-                    {tech.name}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
           </div>
 
-          {}
           <div>
             <h3 style={{
               color: 'var(--text-primary)',
-              fontSize: '18px',
+              fontSize: '16px',
               fontWeight: '600',
-              marginBottom: '16px'
+              marginBottom: '12px'
             }}>
               Quick Links
             </h3>
             <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(2, 1fr)',
-              gap: '8px'
+              gap: '6px 16px'
             }}>
               {quickLinks.map((link) => (
                 <Link
@@ -153,8 +83,8 @@ const Footer = () => {
                   style={{
                     color: 'var(--text-secondary)',
                     textDecoration: 'none',
-                    padding: '8px 0',
-                    transition: 'color 0.3s ease',
+                    padding: '4px 0',
+                    transition: 'color 0.2s ease',
                     fontSize: '14px'
                   }}
                   onMouseEnter={(e) => {
@@ -170,103 +100,67 @@ const Footer = () => {
             </div>
           </div>
 
-          {}
           <div>
             <h3 style={{
               color: 'var(--text-primary)',
-              fontSize: '18px',
+              fontSize: '16px',
               fontWeight: '600',
-              marginBottom: '16px'
+              marginBottom: '12px'
             }}>
-              About FilmFusion
+              Features
             </h3>
-            <div style={{
+            <ul style={{
+              listStyle: 'none',
+              padding: 0,
+              margin: 0,
               display: 'flex',
               flexDirection: 'column',
-              gap: '12px'
+              gap: '8px',
+              color: 'var(--text-secondary)',
+              fontSize: '14px'
             }}>
-              <p style={{
-                color: 'var(--text-secondary)',
-                fontSize: '14px',
-                lineHeight: '1.5'
-              }}>
-                🎯 Personalized movie recommendations
-              </p>
-              <p style={{
-                color: 'var(--text-secondary)',
-                fontSize: '14px',
-                lineHeight: '1.5'
-              }}>
-                ⭐ Rate and review your favorite films
-              </p>
-              <p style={{
-                color: 'var(--text-secondary)',
-                fontSize: '14px',
-                lineHeight: '1.5'
-              }}>
-                📚 Organize your watchlist efficiently
-              </p>
-              <p style={{
-                color: 'var(--text-secondary)',
-                fontSize: '14px',
-                lineHeight: '1.5'
-              }}>
-                🤝 Connect with fellow movie enthusiasts
-              </p>
-            </div>
+              <li>Personalized recommendations</li>
+              <li>Rate and review films</li>
+              <li>Manage your watchlist</li>
+            </ul>
           </div>
         </div>
 
-        {}
         <div style={{
           borderTop: '1px solid var(--border-primary)',
-          paddingTop: '24px',
+          paddingTop: '20px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
-          gap: '16px'
+          gap: '12px'
         }}>
           <p style={{
-            color: 'var(--text-muted)',
-            fontSize: '14px'
+            color: 'var(--text-secondary)',
+            fontSize: '13px',
+            margin: 0
           }}>
             © {currentYear} FilmFusion. All rights reserved. Built with passion for movie lovers.
           </p>
-
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '16px'
+          <p style={{
+            color: 'var(--text-secondary)',
+            fontSize: '13px',
+            margin: 0
           }}>
-            <span style={{
-              color: 'var(--text-muted)',
-              fontSize: '12px'
-            }}>
-              Powered by TMDB API
-            </span>
-            <motion.div
-              animate={{
-                rotate: [0, 10, -10, 0]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                repeatDelay: 3
+            Made for learning and fun by{' '}
+            <a
+              href="https://vooidaditya.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: 'var(--accent-primary)',
+                textDecoration: 'none',
+                fontWeight: '600'
               }}
             >
-              <img
-                src="/FilmFusion.png"
-                alt="FilmFusion Logo"
-                style={{
-                  width: '24px',
-                  height: '24px',
-                  borderRadius: '4px',
-                  filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))'
-                }}
-              />
-            </motion.div>
-          </div>
+              vooidaditya.in
+            </a>
+          </p>
         </div>
       </div>
     </footer>

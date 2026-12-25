@@ -89,29 +89,17 @@ const NewHome = () => {
                 fontWeight: 'bold',
                 marginBottom: '24px',
                 lineHeight: '1.2',
-                background: 'linear-gradient(45deg, #ffffff, #fbbf24, #ffffff)',
-                backgroundSize: '200% 200%',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                animation: 'gradient-shift 4s ease-in-out infinite, breathing 3s ease-in-out infinite',
-                textShadow: '0 0 30px rgba(251, 191, 36, 0.5)'
+                color: '#ffffff',
+                textShadow: '0 2px 12px rgba(0, 0, 0, 0.25)'
               }}
               whileHover={{
-                scale: 1.05,
+                scale: 1.03,
                 transition: { duration: 0.3 }
               }}
             >
               Discover Your Next
               <br />
-              <span style={{
-                background: 'linear-gradient(45deg, #fbbf24, #f59e0b, #fbbf24)',
-                backgroundSize: '200% 200%',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                animation: 'gradient-shift 3s ease-in-out infinite'
-              }}>
+              <span style={{ color: '#fde047' }}>
                 Favorite Movie
               </span>
             </motion.h1>
@@ -123,26 +111,52 @@ const NewHome = () => {
                 maxWidth: '768px',
                 margin: '0 auto 32px',
                 lineHeight: '1.6',
-                textShadow: '0 2px 10px rgba(0, 0, 0, 0.3)',
-                animation: 'breathing 4s ease-in-out infinite'
+                color: 'rgba(255, 255, 255, 0.95)',
+                textShadow: '0 2px 10px rgba(0, 0, 0, 0.25)'
               }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              whileHover={{
-                scale: 1.02,
-                textShadow: '0 4px 20px rgba(251, 191, 36, 0.4)',
-                transition: { duration: 0.3 }
-              }}
             >
               Explore content from around the world - Hollywood blockbusters, Bollywood hits, K-dramas, anime, and more!
             </motion.p>
             {!isAuthenticated && (
               <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                <Link to="/register" className="btn-primary" style={{ backgroundColor: 'white', color: 'var(--accent-primary)' }}>
+                <Link
+                  to="/register"
+                  style={{
+                    background: '#ffffff',
+                    color: '#4f46e5',
+                    fontWeight: '700',
+                    padding: '12px 28px',
+                    borderRadius: '12px',
+                    border: '2px solid #ffffff',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)',
+                    transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                  }}
+                >
                   Get Started
                 </Link>
-                <Link to="/search" className="btn-secondary" style={{ borderColor: 'white', color: 'white' }}>
+                <Link
+                  to="/search"
+                  style={{
+                    background: 'rgba(17, 24, 39, 0.85)',
+                    color: '#ffffff',
+                    fontWeight: '600',
+                    padding: '12px 28px',
+                    borderRadius: '12px',
+                    border: '2px solid #ffffff',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    transition: 'transform 0.2s ease, background 0.2s ease'
+                  }}
+                >
                   Browse Content
                 </Link>
               </div>
@@ -228,14 +242,8 @@ const NewHome = () => {
                     }}
                   >
                     <span style={{
-                      background: `linear-gradient(45deg, #ffffff, ${category.color}, #ffffff)`,
-                      backgroundSize: '200% 200%',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                      animation: 'gradient-shift 4s ease-in-out infinite',
-                      fontWeight: '700',
-                      textShadow: `0 0 10px ${category.color}50`
+                      color: '#ffffff',
+                      fontWeight: '700'
                     }}>
                       View All
                     </span>
@@ -294,10 +302,39 @@ const NewHome = () => {
                 Rate, review, and build your perfect watchlist.
               </p>
               <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                <Link to="/register" className="btn-primary" style={{ backgroundColor: 'white', color: 'var(--accent-primary)' }}>
+                <Link
+                  to="/register"
+                  style={{
+                    background: '#ffffff',
+                    color: '#4f46e5',
+                    fontWeight: '700',
+                    padding: '12px 28px',
+                    borderRadius: '12px',
+                    border: '2px solid #ffffff',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)'
+                  }}
+                >
                   Sign Up Free
                 </Link>
-                <Link to="/login" className="btn-secondary" style={{ borderColor: 'white', color: 'white' }}>
+                <Link
+                  to="/login"
+                  style={{
+                    background: 'rgba(17, 24, 39, 0.85)',
+                    color: '#ffffff',
+                    fontWeight: '600',
+                    padding: '12px 28px',
+                    borderRadius: '12px',
+                    border: '2px solid #ffffff',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
                   Sign In
                 </Link>
               </div>
