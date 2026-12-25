@@ -2,7 +2,7 @@
 
 
 
-const { initializeDatabase } = require('./database/connection');
+const { initializeDatabase, pool } = require('./database/connection');
 
 async function build() {
   console.log('🔄 Starting FilmFusion build process...');
@@ -33,9 +33,12 @@ async function build() {
     console.log('✅ Database schema initialized successfully');
 
     console.log('🎉 Build process completed successfully!');
+    await pool.end();
+    process.exit(0);
 
   } catch (error) {
     console.error('❌ Build process failed:', error.message);
+    await pool.end().catch(() => {});
     process.exit(1);
   }
 }

@@ -11,8 +11,8 @@ class CacheService {
 
   async init() {
 
-    if (process.env.NODE_ENV !== 'production' && !process.env.ENABLE_REDIS) {
-      console.log('🗄️  Using in-memory cache (Redis disabled in development)');
+    if (!process.env.REDIS_URL && !process.env.ENABLE_REDIS) {
+      console.log('🗄️  Using in-memory cache (REDIS_URL not configured)');
       this.isConnected = false;
       return;
     }
@@ -23,8 +23,7 @@ class CacheService {
       this.client = redis.createClient({
         url: redisUrl,
         socket: {
-          connectTimeout: 3000,
-          lazyConnect: true
+          connectTimeout: 3000
         }
       });
 
