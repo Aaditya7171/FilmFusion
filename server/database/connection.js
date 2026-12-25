@@ -1,7 +1,7 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-// Use DATABASE_URL for all environments (NeonDB works the same way for both)
+
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
@@ -11,13 +11,13 @@ if (!connectionString) {
 
 const pool = new Pool({
   connectionString,
-  ssl: { rejectUnauthorized: false },
+  ssl: { rejectUnauthorized: true },
   max: 20,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
 });
 
-// Test the connection
+
 pool.on('connect', () => {
   console.log('Connected to PostgreSQL database');
 });
@@ -27,15 +27,15 @@ pool.on('error', (err) => {
   process.exit(-1);
 });
 
-// Initialize database schema
+
 const initializeDatabase = async () => {
   try {
     const fs = require('fs');
     const path = require('path');
-    
+
     const schemaPath = path.join(__dirname, 'schema.sql');
     const schema = fs.readFileSync(schemaPath, 'utf8');
-    
+
     await pool.query(schema);
     console.log('Database schema initialized successfully');
   } catch (error) {

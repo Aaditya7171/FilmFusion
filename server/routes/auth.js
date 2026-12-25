@@ -8,12 +8,10 @@ const { setAuthCookie, clearAllCookies } = require('../utils/cookies');
 const router = express.Router();
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
-// Generate JWT token
 const generateToken = (userId) => {
   return jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: '7d' });
 };
 
-// Register with email/password
 router.post('/register', async (req, res) => {
   try {
     const { email, password, name } = req.body;
@@ -22,17 +20,14 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ error: 'Email, password, and name are required' });
     }
 
-    // Check if user already exists
     const existingUser = await query('SELECT id FROM users WHERE email = $1', [email]);
     if (existingUser.rows.length > 0) {
       return res.status(400).json({ error: 'User already exists with this email' });
     }
 
-    // Hash password
     const saltRounds = 12;
     const passwordHash = await bcrypt.hash(password, saltRounds);
 
-    // Create user
     const result = await query(
       'INSERT INTO users (email, password_hash, name) VALUES ($1, $2, $3) RETURNING id, email, name, created_at',
       [email, passwordHash, name]
@@ -41,7 +36,6 @@ router.post('/register', async (req, res) => {
     const user = result.rows[0];
     const token = generateToken(user.id);
 
-    // Set authentication cookie
     setAuthCookie(res, token);
 
     res.status(201).json({
@@ -60,7 +54,6 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// Login with email/password
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -69,7 +62,6 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ error: 'Email and password are required' });
     }
 
-    // Find user
     const result = await query(
       'SELECT id, email, name, password_hash, avatar_url FROM users WHERE email = $1',
       [email]
@@ -81,7 +73,10 @@ router.post('/login', async (req, res) => {
 
     const user = result.rows[0];
 
-    // Check password
+    if (!user.password_hash) {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+
     const isValidPassword = await bcrypt.compare(password, user.password_hash);
     if (!isValidPassword) {
       return res.status(401).json({ error: 'Invalid credentials' });
@@ -89,7 +84,6 @@ router.post('/login', async (req, res) => {
 
     const token = generateToken(user.id);
 
-    // Set authentication cookie
     setAuthCookie(res, token);
 
     res.json({
@@ -108,7 +102,6 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// Google OAuth login
 router.post('/google', async (req, res) => {
   try {
     const { token } = req.body;
@@ -117,16 +110,18 @@ router.post('/google', async (req, res) => {
       return res.status(400).json({ error: 'Google token is required' });
     }
 
-    // Verify Google token
     const ticket = await client.verifyIdToken({
       idToken: token,
       audience: process.env.GOOGLE_CLIENT_ID,
     });
 
     const payload = ticket.getPayload();
-    const { email, name, picture, sub: googleId } = payload;
+    const { email, email_verified: emailVerified, name, picture, sub: googleId } = payload;
 
-    // Check if user exists
+    if (!emailVerified) {
+      return res.status(401).json({ error: 'Google email is not verified' });
+    }
+
     let user;
     const existingUser = await query(
       'SELECT id, email, name, avatar_url FROM users WHERE google_id = $1 OR email = $2',
@@ -134,14 +129,14 @@ router.post('/google', async (req, res) => {
     );
 
     if (existingUser.rows.length > 0) {
-      // Update existing user with Google ID if not set
+
       user = existingUser.rows[0];
       await query(
         'UPDATE users SET google_id = $1, avatar_url = $2, updated_at = CURRENT_TIMESTAMP WHERE id = $3',
         [googleId, picture, user.id]
       );
     } else {
-      // Create new user
+
       const result = await query(
         'INSERT INTO users (email, name, google_id, avatar_url) VALUES ($1, $2, $3, $4) RETURNING id, email, name, avatar_url',
         [email, name, googleId, picture]
@@ -151,7 +146,6 @@ router.post('/google', async (req, res) => {
 
     const jwtToken = generateToken(user.id);
 
-    // Set authentication cookie
     setAuthCookie(res, jwtToken);
 
     res.json({
@@ -170,10 +164,9 @@ router.post('/google', async (req, res) => {
   }
 });
 
-// Logout endpoint
 router.post('/logout', (req, res) => {
   try {
-    // Clear all authentication cookies
+
     clearAllCookies(res);
 
     res.json({
